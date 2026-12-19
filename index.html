@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>PatoyorkMap · Mapa Interactivo de Popayán</title>
-  <meta name="description" content="Mapa interactivo de Popayán, Cauca: confesiones, chismes, dedicatorias, colegios, universidades y patrocinios locales." />
 
-  <!-- Tipografía Inter con fallback del sistema -->
+  <!-- Tipografía Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet 1.9.4 CSS (OpenStreetMap, sin API key) -->
+  <!-- Leaflet 1.9.4 CSS (OpenStreetMap sin API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <style>
@@ -24,8 +23,8 @@
       --bg-solid: #11182c;
       --card: rgba(17, 24, 44, 0.88);
       --card-solid: #131c33;
-      --card-2: rgba(24, 35, 63, 0.82);
-      --card-hover: rgba(33, 47, 84, 0.92);
+      --card-2: rgba(24, 35, 63, 0.84);
+      --card-hover: rgba(33, 47, 84, 0.94);
       --text: #eef4ff;
       --muted: #9db0d8;
       --border: rgba(148, 179, 232, 0.18);
@@ -45,11 +44,8 @@
       --gold-soft: rgba(245, 196, 81, 0.16);
       --plum: #c084fc;
       --plum-soft: rgba(192, 132, 252, 0.16);
-      --slate: #94a3b8;
-      --slate-soft: rgba(148, 163, 184, 0.15);
 
       --shadow: 0 14px 36px rgba(3, 7, 18, 0.55);
-      --radius: 16px;
     }
 
     html[data-theme="light"] {
@@ -78,8 +74,6 @@
       --gold-soft: rgba(217, 119, 6, 0.14);
       --plum: #9333ea;
       --plum-soft: rgba(147, 51, 234, 0.12);
-      --slate: #475569;
-      --slate-soft: rgba(71, 85, 105, 0.12);
 
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
     }
@@ -108,7 +102,6 @@
       fill: none;
       flex-shrink: 0;
     }
-
     svg.icon-sm { width: 14px; height: 14px; }
     svg.icon-lg { width: 20px; height: 20px; }
 
@@ -239,12 +232,9 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-    .live-dot.ok {
       background: var(--mint);
       box-shadow: 0 0 8px var(--mint);
+      flex-shrink: 0;
     }
 
     .topbar-actions {
@@ -273,12 +263,10 @@
       text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-
     .btn:hover:not(:disabled) {
       background: var(--card-hover);
       border-color: var(--border-strong);
     }
-
     .btn:active:not(:disabled) { transform: translateY(1px); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -289,10 +277,7 @@
       font-weight: 800;
       box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
     }
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
 
     .btn-gold {
       background: linear-gradient(135deg, #f5c451, #eab308);
@@ -300,18 +285,14 @@
       border-color: transparent;
       font-weight: 800;
     }
-    .btn-gold:hover:not(:disabled) {
-      filter: brightness(1.06);
-      background: linear-gradient(135deg, #f5c451, #eab308);
-    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
 
     .btn-sky-soft { background: var(--sky-soft); border-color: color-mix(in srgb, var(--sky) 45%, transparent); color: var(--sky); }
     .btn-mint-soft { background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 45%, transparent); color: var(--mint); }
-    .btn-lavender-soft { background: var(--lavender-soft); border-color: color-mix(in srgb, var(--lavender) 45%, transparent); color: var(--lavender); }
     .btn-icon { width: 36px; height: 36px; padding: 0; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
 
-    /* Botón flotante Mi Ubicación en el mapa */
+    /* Botón flotante Mi Ubicación */
     .map-fab-locate {
       position: fixed;
       right: 14px;
@@ -356,34 +337,12 @@
       gap: 10px;
       animation: slideUp 0.2s ease;
     }
-
     .pick-bar.visible { display: flex; }
 
-    .pick-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
+    .pick-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pick-title { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pick-coords { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: var(--muted); }
 
-    .pick-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pick-coords {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    /* Banner modo selección directa desde modal */
     .picking-banner {
       position: fixed;
       top: 74px;
@@ -405,7 +364,7 @@
     .picking-banner.visible { display: inline-flex; }
 
     /* =========================================================================
-       MARCADORES CUSTOM LEAFLET (PINES NORMALES, VIP, PATROCINIO Y TEMPORAL)
+       MARCADORES CUSTOM LEAFLET
        ========================================================================= */
     .pyk-pin {
       position: relative;
@@ -418,17 +377,12 @@
       transition: transform 0.15s ease;
     }
     .pyk-pin:hover { transform: scale(1.12); }
-
-    .pyk-pin.glow {
-      box-shadow: 0 0 0 4px rgba(245, 196, 81, 0.28), 0 4px 14px rgba(0, 0, 0, 0.5);
-    }
-    .pyk-pin.glow-magenta {
-      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.32), 0 4px 14px rgba(0, 0, 0, 0.5);
-    }
+    .pyk-pin.glow { box-shadow: 0 0 0 4px rgba(245, 196, 81, 0.3), 0 4px 14px rgba(0, 0, 0, 0.5); }
+    .pyk-pin.glow-magenta { box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.32), 0 4px 14px rgba(0, 0, 0, 0.5); }
 
     .pyk-pin-crown {
       position: absolute;
-      top: -12px;
+      top: -13px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 13px;
@@ -447,7 +401,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .pyk-promo-pin img {
       width: 100%;
       height: 100%;
@@ -455,7 +408,6 @@
       border-radius: 11px;
       display: block;
     }
-
     .pyk-promo-pill {
       position: absolute;
       bottom: -9px;
@@ -494,23 +446,10 @@
     }
 
     /* =========================================================================
-       POPUP DE NOTAS Y PATROCINIOS
+       POPUPS DE NOTAS Y PATROCINIOS
        ========================================================================= */
-    .popup-card {
-      min-width: 230px;
-      max-width: 290px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 4px;
-    }
-
-    .popup-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
+    .popup-card { min-width: 235px; max-width: 290px; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+    .popup-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 
     .badge {
       display: inline-flex;
@@ -524,47 +463,20 @@
       background: var(--card-2);
       color: var(--text);
     }
-
     .badge-sky { background: var(--sky-soft); color: var(--sky); border-color: color-mix(in srgb, var(--sky) 40%, transparent); }
     .badge-mint { background: var(--mint-soft); color: var(--mint); border-color: color-mix(in srgb, var(--mint) 40%, transparent); }
-    .badge-lavender { background: var(--lavender-soft); color: var(--lavender); border-color: color-mix(in srgb, var(--lavender) 40%, transparent); }
     .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
-    .badge-magenta { background: var(--magenta-soft); color: var(--magenta); border-color: color-mix(in srgb, var(--magenta) 45%, transparent); }
-    .badge-plum { background: var(--plum-soft); color: var(--plum); border-color: color-mix(in srgb, var(--plum) 45%, transparent); }
 
     .popup-promo-img {
       width: 100%;
-      height: 138px;
+      height: 140px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
     }
-
-    .popup-text {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: var(--text);
-      margin: 0;
-      word-break: break-word;
-    }
-
-    .popup-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .popup-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-    }
+    .popup-text { font-size: 0.88rem; line-height: 1.45; color: var(--text); margin: 0; word-break: break-word; }
+    .popup-meta { font-size: 0.74rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+    .popup-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border); }
 
     .fire-btn {
       font: inherit;
@@ -580,29 +492,17 @@
       align-items: center;
       gap: 5px;
     }
-    .fire-btn.liked {
-      background: var(--gold);
-      color: #0b1020;
-    }
+    .fire-btn.liked { background: var(--gold); color: #0b1020; }
 
     /* =========================================================================
        DRAWER LATERAL "EXPLORAR"
        ========================================================================= */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(5, 9, 20, 0.62);
-      backdrop-filter: blur(4px);
-      display: none;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(5, 9, 20, 0.62); backdrop-filter: blur(4px); display: none; }
     .drawer-backdrop.open { display: block; }
 
     .drawer {
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
+      top: 0; right: 0; bottom: 0;
       z-index: 55;
       width: min(410px, 94vw);
       background: var(--card-solid);
@@ -615,77 +515,25 @@
     }
     .drawer.open { transform: translateX(0); }
 
-    .drawer-head {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .drawer-tools {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .drawer-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-tools { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .filter-pill {
-      font: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--muted);
-      cursor: pointer;
+      font: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); color: var(--muted); cursor: pointer;
     }
-    .filter-pill.active {
-      background: var(--sky-soft);
-      border-color: color-mix(in srgb, var(--sky) 55%, transparent);
-      color: var(--sky);
-    }
+    .filter-pill.active { background: var(--sky-soft); border-color: color-mix(in srgb, var(--sky) 55%, transparent); color: var(--sky); }
 
-    .drawer-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .drawer-list { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
     .explore-item {
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.15s ease, transform 0.1s ease;
+      padding: 12px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--border);
+      cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.15s ease, transform 0.1s ease;
     }
-    .explore-item:hover {
-      border-color: var(--sky);
-      transform: translateY(-1px);
-    }
-    .explore-item.is-promo {
-      border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-      background: linear-gradient(180deg, var(--gold-soft), var(--card-2));
-    }
+    .explore-item:hover { border-color: var(--sky); transform: translateY(-1px); }
+    .explore-item.is-promo { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(180deg, var(--gold-soft), var(--card-2)); }
 
     /* =========================================================================
-       MODALES (PUBLICAR Y CONSULTAR CÓDIGO PYK)
+       MODALES (PUBLICAR, ESTADO PYK Y TÉRMINOS)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -714,381 +562,104 @@
       overflow: hidden;
     }
 
-    .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-title { margin: 0; font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
 
-    .modal-title {
-      margin: 0;
-      font-size: 1.02rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Pestañas de 3 modos */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      padding: 5px;
-      border-radius: 14px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
-
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--border); }
     .mode-tab {
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 9px 8px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
+      font: inherit; font-size: 0.78rem; font-weight: 700; padding: 9px 8px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
     }
+    .mode-tab.active { background: var(--sky-soft); border-color: color-mix(in srgb, var(--sky) 50%, transparent); color: var(--sky); }
 
-    .mode-tab.active {
-      background: var(--sky-soft);
-      border-color: color-mix(in srgb, var(--sky) 50%, transparent);
-      color: var(--sky);
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    /* Inputs y campos */
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="search"],
-    select,
-    textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
+    input[type="text"], input[type="url"], input[type="search"], select, textarea {
+      width: 100%; font: inherit; font-size: 0.9rem; color: var(--text);
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px var(--sky-soft); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--sky);
-      box-shadow: 0 0 0 3px var(--sky-soft);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    /* Pills de categoría */
-    .cat-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .cat-grid { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-pill {
-      font: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--muted);
-      cursor: pointer;
+      font: inherit; font-size: 0.8rem; font-weight: 600; padding: 7px 11px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); color: var(--muted); cursor: pointer;
     }
-    .cat-pill.active {
-      background: var(--lavender-soft);
-      border-color: color-mix(in srgb, var(--lavender) 55%, transparent);
-      color: var(--lavender);
-    }
+    .cat-pill.active { background: var(--lavender-soft); border-color: color-mix(in srgb, var(--lavender) 55%, transparent); color: var(--lavender); }
 
-    /* Tarjetas de color */
-    .color-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .color-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .color-card {
-      position: relative;
-      padding: 9px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-2); cursor: pointer; display: flex; flex-direction: column; gap: 4px;
     }
-    .color-card input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .color-card.selected {
-      border-color: var(--sky);
-      background: var(--sky-soft);
-    }
+    .color-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .color-card.selected { border-color: var(--sky); background: var(--sky-soft); }
+    .color-top { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; }
+    .color-swatch { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .color-price { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
 
-    .color-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .color-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .color-price {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* Checkboxes de extras de patrocinio */
     .extra-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.83rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.83rem;
     }
-    .extra-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--sky);
-      flex-shrink: 0;
-    }
+    .extra-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--sky); flex-shrink: 0; }
 
-    /* Upload boxes */
-    .upload-box {
-      padding: 12px;
-      border-radius: 13px;
-      border: 1.5px dashed var(--border-strong);
-      background: var(--card-2);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .upload-box { padding: 12px; border-radius: 13px; border: 1.5px dashed var(--border-strong); background: var(--card-2); display: flex; flex-direction: column; gap: 10px; }
+    .upload-trigger { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .preview-strip { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: var(--card-solid); border: 1px solid var(--border); }
+    .preview-strip img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 
-    .upload-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .preview-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      border-radius: 10px;
-      background: var(--card-solid);
-      border: 1px solid var(--border);
-    }
-
-    .preview-strip img {
-      width: 58px;
-      height: 58px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    /* Tarjeta de cotización y pago */
     .quote-card {
-      padding: 14px;
-      border-radius: 14px;
+      padding: 14px; border-radius: 14px;
       background: linear-gradient(180deg, var(--sky-soft), var(--card-2));
       border: 1px solid color-mix(in srgb, var(--sky) 40%, transparent);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-
-    .quote-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .quote-total {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .quote-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+    .quote-total { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: 1rem; font-weight: 800; color: var(--text); }
 
     .nu-card {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--gold-soft);
+      padding: 12px 14px; border-radius: 14px; background: var(--gold-soft);
       border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
 
     .notice-pill {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.81rem;
-      font-weight: 600;
-      background: var(--gold-soft);
-      border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
-      color: var(--gold);
+      padding: 10px 12px; border-radius: 12px; font-size: 0.81rem; font-weight: 600;
+      background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold);
     }
+    .notice-pill.plum { background: var(--plum-soft); border-color: color-mix(in srgb, var(--plum) 50%, transparent); color: var(--plum); }
+    .notice-pill.mint { background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 50%, transparent); color: var(--mint); }
 
-    .notice-pill.plum {
-      background: var(--plum-soft);
-      border-color: color-mix(in srgb, var(--plum) 50%, transparent);
-      color: var(--plum);
-    }
-
-    .notice-pill.mint {
-      background: var(--mint-soft);
-      border-color: color-mix(in srgb, var(--mint) 50%, transparent);
-      color: var(--mint);
-    }
-
-    /* Pantalla de temporizador 10s y confirmación */
-    .wait-screen {
-      padding: 24px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
+    .wait-screen { padding: 24px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
     .countdown-ring {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 4px solid var(--sky-soft);
-      border-top-color: var(--sky);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--sky);
+      width: 82px; height: 82px; border-radius: 50%;
+      border: 4px solid var(--sky-soft); border-top-color: var(--sky);
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; color: var(--sky);
     }
-
     .code-display {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      padding: 10px 18px;
-      border-radius: 14px;
-      background: var(--sky-soft);
-      border: 1px solid color-mix(in srgb, var(--sky) 50%, transparent);
-      color: var(--sky);
+      font-size: 1.55rem; font-weight: 900; letter-spacing: 0.06em;
+      padding: 10px 18px; border-radius: 14px; background: var(--sky-soft);
+      border: 1px solid color-mix(in srgb, var(--sky) 50%, transparent); color: var(--sky);
     }
 
-    /* Toast flotante */
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 120;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--card-solid);
-      border: 1px solid var(--sky);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+      z-index: 120; padding: 10px 16px; border-radius: 12px; background: var(--card-solid);
+      border: 1px solid var(--sky); color: var(--text); font-size: 0.84rem; font-weight: 700;
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
 
-    /* =========================================================================
-       RESPONSIVE MÓVIL (<= 640px)
-       ========================================================================= */
     @media (max-width: 640px) {
-      .topbar {
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        padding: 7px 9px;
-        gap: 6px;
-      }
+      .topbar { top: 8px; left: 8px; right: 8px; padding: 7px 9px; gap: 6px; }
       .brand-name { font-size: 0.88rem; }
       .live-pill { font-size: 0.68rem; }
       .btn-label-sm-hide { display: none; }
@@ -1097,13 +668,7 @@
       .color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2 { grid-template-columns: 1fr; }
       .mode-tab { font-size: 0.72rem; padding: 8px 4px; flex-direction: column; gap: 3px; }
-      input[type="text"],
-      input[type="url"],
-      input[type="search"],
-      select,
-      textarea {
-        font-size: 16px;
-      }
+      input[type="text"], input[type="url"], input[type="search"], select, textarea { font-size: 16px; }
       .modal-body { padding: 14px; }
       .map-fab-locate { bottom: 86px; right: 10px; }
     }
@@ -1123,8 +688,8 @@
       <div class="brand-text">
         <span class="brand-name">PatoyorkMap</span>
         <span class="live-pill">
-          <span class="live-dot" id="liveDot"></span>
-          <span id="liveText">Conectando...</span>
+          <span class="live-dot"></span>
+          <span id="liveText">5 en el mapa</span>
         </span>
       </div>
     </div>
@@ -1145,10 +710,10 @@
         <span class="btn-label-sm-hide">Estado PYK</span>
       </button>
 
-      <a href="./terminos.html" class="btn" title="Términos y condiciones">
+      <button type="button" class="btn" id="btnOpenTerms" title="Términos y condiciones">
         <svg class="icon" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
         <span class="btn-label-sm-hide">Términos</span>
-      </a>
+      </button>
 
       <button type="button" class="btn btn-icon" id="btnTheme" aria-label="Cambiar tema oscuro o claro" title="Cambiar tema">
         <svg id="iconSun" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -1219,7 +784,7 @@
   <div class="modal-backdrop" id="publishModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 class="modal-title" id="publishModalTitle">
+        <h2 class="modal-title">
           <svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Nueva publicación en el mapa
         </h2>
@@ -1230,7 +795,6 @@
 
       <!-- VISTA 1: FORMULARIO -->
       <form class="modal-body" id="publishForm" novalidate>
-        <!-- Selector de 3 modos -->
         <div class="mode-tabs" role="tablist">
           <button type="button" class="mode-tab active" data-mode="nota" role="tab">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1297,7 +861,6 @@
             </div>
           </div>
 
-          <!-- Imagen de promoción obligatoria -->
           <div class="field">
             <span class="field-label">
               <span>Imagen de la promoción * (JPEG comprimido)</span>
@@ -1305,7 +868,7 @@
             </span>
             <div class="upload-box">
               <div class="upload-trigger">
-                <span style="font-size:0.78rem; color:var(--muted);">Máx. 8 MB · Se optimiza automáticamente</span>
+                <span style="font-size:0.78rem; color:var(--muted);">Máx. 8 MB · Optimización automática</span>
                 <label class="btn btn-sky-soft btn-sm" style="cursor:pointer;">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
                   <span>Subir imagen</span>
@@ -1323,7 +886,6 @@
             </div>
           </div>
 
-          <!-- Extras configurables de Patrocinio -->
           <div class="field">
             <span class="field-label">Configura tu patrocinio (30 días · Tope $120.000 COP)</span>
             <label class="extra-row">
@@ -1343,14 +905,14 @@
             <label class="extra-row">
               <span style="display:flex; align-items:center; gap:8px;">
                 <input type="checkbox" id="optPromoVip" />
-                <span>Extra Zona Ultra VIP (👑) / dorado o alto impacto</span>
+                <span id="optPromoVipLabel">Extra Zona Ultra VIP (👑) / dorado o alto impacto</span>
               </span>
               <strong style="color:var(--gold);">+$20.000</strong>
             </label>
           </div>
         </div>
 
-        <!-- MENSAJE / DESCRIPCIÓN CORTA -->
+        <!-- MENSAJE -->
         <div class="field">
           <label class="field-label" for="inputTexto">
             <span id="textoLabel">Tu mensaje en el mapa *</span>
@@ -1388,10 +950,10 @@
           </div>
         </div>
 
-        <!-- SELECTOR DE COLORES (SOLO PARA NOTA Y COLEGIOS/UNIV.) -->
+        <!-- SELECTOR DE 6 COLORES -->
         <div id="secColores" class="field">
           <span class="field-label">Color y estilo del pin</span>
-          <div class="color-grid" id="colorGrid">
+          <div class="color-grid">
             <label class="color-card selected" data-color-card="cielo">
               <input type="radio" name="colorPlan" value="cielo" checked />
               <span class="color-top"><span class="color-swatch" style="background:#38bdf8;"></span> Azul cielo</span>
@@ -1428,7 +990,7 @@
         <!-- AVISO ZONA ULTRA VIP -->
         <div class="notice-pill hidden" id="vipNotice"></div>
 
-        <!-- DESGLOSE DE COTIZACIÓN EN VIVO -->
+        <!-- COTIZACIÓN EN VIVO -->
         <div class="quote-card">
           <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--sky);">
             Resumen de cotización en vivo
@@ -1436,7 +998,7 @@
           <div id="quoteBreakdown"></div>
           <div class="quote-total">
             <span>Total a transferir</span>
-            <span id="quoteTotalDisplay" style="color:var(--mint);">$1.000 COP</span>
+            <span id="quoteTotalDisplay" style="color:var(--mint);">$4.000 COP</span>
           </div>
         </div>
 
@@ -1486,28 +1048,28 @@
           <input type="checkbox" id="checkTerms" style="margin-top:2px; width:16px; height:16px; accent-color:var(--sky);" />
           <span>
             Acepto las reglas de moderación y los
-            <a href="./terminos.html" target="_blank" rel="noopener noreferrer" style="color:var(--sky); font-weight:700;">Términos y Condiciones</a>
+            <button type="button" id="btnInlineTerms" style="background:none; border:none; padding:0; color:var(--sky); font:inherit; font-weight:700; cursor:pointer; text-decoration:underline;">Términos y Condiciones</button>
             de PatoyorkMap.
           </span>
         </label>
 
-        <!-- ALERTA DE VALIDACIÓN (SIN ROJO) -->
+        <!-- ALERTA DE VALIDACIÓN (CIRUELA, SIN ROJO) -->
         <div class="notice-pill plum hidden" id="formAlert" role="alert"></div>
 
         <!-- BOTÓN ENVIAR -->
         <button type="submit" class="btn btn-primary" id="btnSubmitForm" style="width:100%; padding:12px; font-size:0.94rem;">
           <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span id="submitBtnLabel">Enviar a comprobación manual</span>
+          <span>Enviar a comprobación manual</span>
         </button>
       </form>
 
-      <!-- VISTA 2: TEMPORIZADOR DE 10 SEGUNDOS + BOTÓN AMARILLO ADELANTAR -->
+      <!-- VISTA 2: TEMPORIZADOR 10S + ADELANTAR -->
       <div class="modal-body hidden" id="waitView">
         <div class="wait-screen">
           <div class="countdown-ring" id="countdownNum">10</div>
           <h3 style="margin:0; font-size:1.1rem;">Enviando a comprobación manual...</h3>
           <p style="margin:0; font-size:0.85rem; color:var(--muted); max-width:380px;">
-            Estamos registrando tu comprobante y preparando tu código único <strong>PYK</strong> para el equipo de moderación.
+            Estamos registrando tu comprobante y generando tu código único <strong>PYK</strong> para el equipo de moderación.
           </p>
           <button type="button" class="btn btn-gold" id="btnAdelantar" style="padding:11px 26px; font-size:0.92rem;">
             Adelantar
@@ -1529,7 +1091,7 @@
             <span>Copiar código PYK</span>
           </button>
           <p style="margin:0; font-size:0.83rem; color:var(--muted); max-width:410px;">
-            Tu publicación quedó en estado <strong>Pendiente</strong>. Apenas verifiquemos el comprobante a <strong>@CVT981</strong>, aparecerá en vivo en el mapa. Puedes revisar su estado en cualquier momento en <strong>Estado PYK</strong>.
+            Tu publicación quedó en estado <strong>Pendiente</strong>. Puedes verificar su estado en cualquier momento en <strong>Estado PYK</strong>.
           </p>
           <button type="button" class="btn btn-primary" id="btnFinishModal" style="min-width:180px;">
             Volver al mapa
@@ -1555,10 +1117,33 @@
       </div>
       <div class="modal-body">
         <form id="lookupForm" style="display:flex; gap:8px;">
-          <input type="text" id="lookupInput" placeholder="Ej: PYK-49KF" style="text-transform:uppercase;" required />
+          <input type="text" id="lookupInput" placeholder="Ej: PYK-2041" style="text-transform:uppercase;" required />
           <button type="submit" class="btn btn-primary">Buscar</button>
         </form>
         <div id="lookupResult" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL TÉRMINOS Y CONDICIONES (INTERNO)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="termsModal" aria-hidden="true">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-head">
+        <h2 class="modal-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          Términos y Reglas de Moderación
+        </h2>
+        <button type="button" class="btn btn-icon btn-sm" id="btnCloseTerms" aria-label="Cerrar términos">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="font-size:0.86rem; line-height:1.55; color:var(--muted);">
+        <p style="margin:0; color:var(--text);"><strong>1. Moderación manual:</strong> Todas las publicaciones pasan por verificación de comprobante (llave <strong>@CVT981</strong>) y revisión de contenido antes de aparecer en el mapa.</p>
+        <p style="margin:0;"><strong>2. Contenido prohibido:</strong> No se aprueban números telefónicos personales, direcciones privadas, acoso, amenazas ni contenido ilegal.</p>
+        <p style="margin:0;"><strong>3. Zonas Ultra VIP ($4.000 COP):</strong> Parque Caldas, Campanario y El Morro cuentan con tarifa base de $4.000 COP en notas y colegios/universidades, y recargo VIP automático de +$20.000 COP en patrocinios de 30 días.</p>
+        <p style="margin:0;"><strong>4. Patrocinios:</strong> Tienen una vigencia de 30 días calendario con imagen visible y enlace directo https://.</p>
       </div>
     </div>
   </div>
@@ -1569,447 +1154,532 @@
   <!-- LEAFLET 1.9.4 JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <!-- FIREBASE 10.14.1 MODULAR CDN + LÓGICA PRINCIPAL -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      onSnapshot,
-      addDoc,
-      updateDoc,
-      doc,
-      query,
-      where,
-      getDocs,
-      increment
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  <script>
+    (function () {
+      "use strict";
 
-    /* =========================================================================
-       1. CONFIGURACIÓN FIJA DE FIREBASE, TARIFAS Y ZONAS DE POPAYÁN
-       ========================================================================= */
-    const firebaseConfig = {
-      apiKey: "AIzaSyDt5HL18BJ43MKRcyARb_A4FCypAm-CMTA",
-      authDomain: "patoyork-map.firebaseapp.com",
-      projectId: "patoyork-map",
-      storageBucket: "patoyork-map.firebasestorage.app",
-      messagingSenderId: "416373493320",
-      appId: "1:416373493320:web:9d3b8d0f1b56a9c185927d",
-      measurementId: "G-HM6QV2J9JT"
-    };
-
-    const COLLECTION_NAME = "patoyork_submissions";
-    const BACKUP_KEY = "patoyork_submissions_backup";
-    const THEME_KEY = "patoyork_theme";
-    const LIKED_KEY = "patoyork_fired_notes";
-    const NU_KEY = "@CVT981";
-
-    const POPAYAN_CENTER = [2.4419, -76.6063];
-    const ULTRA_VIP_ZONES = [
-      { name: "Parque Caldas", lat: 2.44188, lng: -76.60634, radius: 170 },
-      { name: "Campanario",    lat: 2.45735, lng: -76.59748, radius: 220 },
-      { name: "El Morro",      lat: 2.44462, lng: -76.60012, radius: 190 }
-    ];
-
-    const COLOR_PLANS = {
-      cielo:      { key: "cielo",      label: "Azul cielo",      price: 1000, hex: "#38bdf8", altoImpacto: false },
-      menta:      { key: "menta",      label: "Verde menta",     price: 1500, hex: "#34d399", altoImpacto: false },
-      lavanda:    { key: "lavanda",    label: "Morado lavanda",  price: 1500, hex: "#a78bfa", altoImpacto: false },
-      azuloscuro: { key: "azuloscuro", label: "Azul oscuro",     price: 1500, hex: "#3b82f6", altoImpacto: false },
-      magenta:    { key: "magenta",    label: "Magenta / Fucsia",price: 2000, hex: "#ec4899", altoImpacto: true  },
-      dorado:     { key: "dorado",     label: "Dorado VIP",      price: 4000, hex: "#f5c451", altoImpacto: true  }
-    };
-
-    // Constantes exactas de Patrocinio (30 días · tope $120.000 COP)
-    const PROMO_BASE_COP = 65000;
-    const PROMO_EXTRA_PIN_IMAGEN_COP = 20000;
-    const PROMO_EXTRA_LINK_DESTAQUE_COP = 15000;
-    const PROMO_EXTRA_VIP_COP = 20000;
-    const PROMO_DURATION_DAYS = 30;
-
-    const POPAYAN_INSTITUTIONS = {
-      colegio: [
-        "INEM Francisco José de Caldas",
-        "Colegio Champagnat",
-        "Real Colegio San Francisco de Asís",
-        "Liceo Alejandro de Humboldt",
-        "Normal Superior de Popayán",
-        "Colegio Mayor del Cauca",
-        "Colegio Nuestra Señora del Carmen",
-        "Colegio Salesiano",
-        "Colegio Gabriela Mistral",
-        "Colegio Melvin Jones",
-        "Otro (escribir manualmente)"
-      ],
-      universidad: [
-        "Universidad del Cauca (Unicauca)",
-        "Fundación Universitaria de Popayán (FUP)",
-        "Corporación Universitaria Comfacauca (Unicomfacauca)",
-        "Universidad Cooperativa de Colombia",
-        "Universidad Autónoma del Cauca",
-        "Colegio Mayor del Cauca (Unimayor)",
-        "SENA Cauca",
-        "UNAD Popayán",
-        "Otro (escribir manualmente)"
-      ]
-    };
-
-    /* =========================================================================
-       2. ESTADO GLOBAL
-       ========================================================================= */
-    const appState = {
-      db: null,
-      map: null,
-      markersLayer: null,
-      markersById: new Map(),
-      tempMarker: null,
-      approvedItems: [],
-      exploreFilter: "all",
-      exploreSearch: "",
-      mode: "nota", // nota | educacion | patrocinio
-      selectedCat: "Chisme",
-      selectedCoords: { lat: POPAYAN_CENTER[0], lng: POPAYAN_CENTER[1] },
-      pickingFromModal: false,
-      promoImgDataUrl: "",
-      promoImgBytes: 0,
-      receiptDataUrl: "",
-      receiptBytes: 0,
-      isSubmitting: false,
-      countdownTimer: null,
-      lastGeneratedCode: ""
-    };
-
-    /* =========================================================================
-       3. HELPERS SEGUROS DE DOM, FORMATO Y COPIADO
-       ========================================================================= */
-    const $ = (id) => document.getElementById(id);
-
-    function safeOn(target, event, handler) {
-      const el = typeof target === "string" ? $(target) : target;
-      if (!el) return;
-      el.addEventListener(event, (ev) => {
-        try {
-          handler(ev);
-        } catch (err) {
-          console.error(`Error en evento ${event}:`, err);
-        }
-      });
-    }
-
-    function escapeHtml(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function formatCOP(n) {
-      return "$" + (Number(n) || 0).toLocaleString("es-CO") + " COP";
-    }
-
-    function countWords(text) {
-      const clean = String(text || "").trim();
-      return clean ? clean.split(/\s+/).length : 0;
-    }
-
-    function isValidHttpsUrl(url) {
-      try {
-        const u = new URL(String(url || "").trim());
-        return u.protocol === "https:";
-      } catch (_) {
-        return false;
+      /* =========================================================================
+         1. IMÁGENES SVG INTEGRADAS (AFICHES DE PATROCINIO LISTOS AL INSTANTE)
+         ========================================================================= */
+      function svgToDataUrl(svg) {
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
       }
-    }
 
-    function generatePykCode() {
-      const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-      let out = "";
-      for (let i = 0; i < 4; i++) {
-        out += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return "PYK-" + out;
-    }
+      const CAFE_POSTER_URL = svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#172554"/>
+              <stop offset="55%" stop-color="#1e1b4b"/>
+              <stop offset="100%" stop-color="#312e81"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="220" fill="url(#g1)"/>
+          <circle cx="355" cy="52" r="78" fill="#f5c451" fill-opacity="0.16"/>
+          <circle cx="65" cy="185" r="70" fill="#38bdf8" fill-opacity="0.14"/>
+          <rect x="24" y="24" width="118" height="26" rx="13" fill="#f5c451"/>
+          <text x="83" y="41" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#0b1020">PROMO 30 DÍAS</text>
+          <text x="24" y="92" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="900" fill="#ffffff">CAFÉ CALDAS</text>
+          <text x="24" y="122" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#f5c451">2x1 EN CAPPUCCINO CAUCANO</text>
+          <text x="24" y="152" font-family="Inter,Arial,sans-serif" font-size="13" fill="#cbd5e1">Frente al Parque Caldas · Tostión artesanal</text>
+          <rect x="24" y="170" width="166" height="28" rx="8" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8"/>
+          <text x="107" y="189" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#38bdf8">Muestra este pin en caja</text>
+          <g transform="translate(310,95)">
+            <rect x="0" y="24" width="68" height="54" rx="14" fill="#f5c451"/>
+            <path d="M68 34 h12 a12 12 0 0 1 0 24 h-12" fill="none" stroke="#f5c451" stroke-width="7"/>
+            <path d="M18 14 q6 -12 0 -22 M34 14 q6 -12 0 -22 M50 14 q6 -12 0 -22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `);
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = $("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
+      const BURGER_POSTER_URL = svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="55%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#3b0764"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="220" fill="url(#g2)"/>
+          <circle cx="350" cy="175" r="90" fill="#ec4899" fill-opacity="0.18"/>
+          <circle cx="345" cy="50" r="55" fill="#34d399" fill-opacity="0.15"/>
+          <rect x="24" y="24" width="136" height="26" rx="13" fill="#34d399"/>
+          <text x="92" y="41" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#06101f">COMBO ESTUDIANTE</text>
+          <text x="24" y="92" font-family="Inter,Arial,sans-serif" font-size="29" font-weight="900" fill="#ffffff">PATOBURGER</text>
+          <text x="24" y="122" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="#ec4899">DOBLE CARNE + PAPAS $18.900</text>
+          <text x="24" y="152" font-family="Inter,Arial,sans-serif" font-size="13" fill="#cbd5e1">Sector Campanario · Domicilios toda la ciudad</text>
+          <rect x="24" y="170" width="154" height="28" rx="8" fill="#f5c451" fill-opacity="0.2" stroke="#f5c451"/>
+          <text x="101" y="189" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#f5c451">Abierto hasta 11:30 PM</text>
+          <g transform="translate(298,86)">
+            <path d="M8 38 a38 26 0 0 1 76 0 z" fill="#f5c451"/>
+            <rect x="4" y="42" width="84" height="10" rx="5" fill="#34d399"/>
+            <rect x="6" y="55" width="80" height="14" rx="6" fill="#a78bfa"/>
+            <rect x="8" y="72" width="76" height="14" rx="7" fill="#f5c451"/>
+          </g>
+        </svg>
+      `);
 
-    function copyToClipboard(text, successMsg) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        showToast(successMsg);
-      } catch (err) {
-        showToast("No se pudo copiar automáticamente.");
-      }
-    }
+      /* =========================================================================
+         2. CONSTANTES, ZONAS ULTRA VIP Y TARIFAS EXACTAS
+         ========================================================================= */
+      const NU_KEY = "@CVT981";
+      const POPAYAN_CENTER = [2.4419, -76.6063];
 
-    function haversineMeters(lat1, lng1, lat2, lng2) {
-      const R = 6371000;
-      const rad = (d) => (d * Math.PI) / 180;
-      const dLat = rad(lat2 - lat1);
-      const dLng = rad(lng2 - lng1);
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
-      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
+      const ULTRA_VIP_ZONES = [
+        { name: "Parque Caldas", lat: 2.44188, lng: -76.60634, radius: 170 },
+        { name: "Campanario",    lat: 2.45735, lng: -76.59748, radius: 220 },
+        { name: "El Morro",      lat: 2.44462, lng: -76.60012, radius: 190 }
+      ];
 
-    function detectVipZone(lat, lng) {
-      for (const z of ULTRA_VIP_ZONES) {
-        if (haversineMeters(lat, lng, z.lat, z.lng) <= z.radius) {
-          return z.name;
-        }
-      }
-      return "";
-    }
-
-    function normalizeStatus(raw) {
-      const s = String(raw ?? "")
-        .trim()
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-      if (s.includes("aproba") || s === "approved" || s === "activa") return "Aprobada";
-      if (s.includes("rechaz") || s.includes("deneg") || s === "rejected") return "Rechazada";
-      if (s.includes("correc")) return "Requiere corrección";
-      return "Pendiente";
-    }
-
-    /* =========================================================================
-       4. MOTOR DE PRECIOS DINÁMICO calcularCotizacion()
-       ========================================================================= */
-    function getFormState() {
-      const checkedColor = document.querySelector('input[name="colorPlan"]:checked')?.value || "cielo";
-      return {
-        mode: appState.mode,
-        color: checkedColor,
-        lat: appState.selectedCoords.lat,
-        lng: appState.selectedCoords.lng,
-        promoPinGrande: Boolean($("optPromoPin")?.checked),
-        promoDestacado: Boolean($("optPromoLink")?.checked),
-        promoExtraVip: Boolean($("optPromoVip")?.checked)
+      const COLOR_PLANS = {
+        cielo:      { key: "cielo",      label: "Azul cielo",       price: 1000, hex: "#38bdf8", altoImpacto: false },
+        menta:      { key: "menta",      label: "Verde menta",      price: 1500, hex: "#34d399", altoImpacto: false },
+        lavanda:    { key: "lavanda",    label: "Morado lavanda",   price: 1500, hex: "#a78bfa", altoImpacto: false },
+        azuloscuro: { key: "azuloscuro", label: "Azul oscuro",      price: 1500, hex: "#3b82f6", altoImpacto: false },
+        magenta:    { key: "magenta",    label: "Magenta / Fucsia", price: 2000, hex: "#ec4899", altoImpacto: true  },
+        dorado:     { key: "dorado",     label: "Dorado VIP",       price: 4000, hex: "#f5c451", altoImpacto: true  }
       };
-    }
 
-    function calcularCotizacion(formState = getFormState()) {
-      const plan = COLOR_PLANS[formState.color] || COLOR_PLANS.cielo;
-      const zonaVip = detectVipZone(formState.lat, formState.lng);
-      const esUltraVip = Boolean(zonaVip);
+      // Regla exacta Zona Ultra VIP: base $4.000 COP (+$3.000 sobre base $1.000)
+      const ULTRA_VIP_BASE_NOTA_COP = 4000;
+      const ULTRA_VIP_EXTRA_NOTA_COP = ULTRA_VIP_BASE_NOTA_COP - COLOR_PLANS.cielo.price; // 3000
 
-      if (formState.mode !== "patrocinio") {
-        const puedeCorona = esUltraVip && plan.key === "dorado";
-        const extras = [];
-        if (puedeCorona) {
-          extras.push({ label: `Coronita 👑 (${zonaVip})`, amount: 0 });
+      // Patrocinios (30 días · tope $120.000 COP)
+      const PROMO_BASE_COP = 65000;
+      const PROMO_EXTRA_PIN_IMAGEN_COP = 20000;
+      const PROMO_EXTRA_LINK_DESTAQUE_COP = 15000;
+      const PROMO_EXTRA_VIP_COP = 20000;
+      const PROMO_DURATION_DAYS = 30;
+
+      const POPAYAN_INSTITUTIONS = {
+        colegio: [
+          "INEM Francisco José de Caldas",
+          "Colegio Champagnat",
+          "Real Colegio San Francisco de Asís",
+          "Liceo Alejandro de Humboldt",
+          "Normal Superior de Popayán",
+          "Colegio Mayor del Cauca",
+          "Colegio Nuestra Señora del Carmen",
+          "Colegio Salesiano",
+          "Otro (escribir manualmente)"
+        ],
+        universidad: [
+          "Universidad del Cauca (Unicauca)",
+          "Fundación Universitaria de Popayán (FUP)",
+          "Corporación Universitaria Comfacauca (Unicomfacauca)",
+          "Universidad Cooperativa de Colombia",
+          "Universidad Autónoma del Cauca",
+          "SENA Cauca",
+          "UNAD Popayán",
+          "Otro (escribir manualmente)"
+        ]
+      };
+
+      /* =========================================================================
+         3. DATOS INICIALES (5 PUBLICACIONES APROBADAS CON IMÁGENES INTEGRADAS)
+         ========================================================================= */
+      const nowIso = new Date().toISOString();
+      const plus30Iso = new Date(Date.now() + 30 * 86400000).toISOString();
+
+      const INITIAL_SUBMISSIONS = [
+        {
+          id: "seed-1",
+          codigo: "PYK-2041",
+          estado: "Aprobada",
+          tipo: "Nota",
+          esPatrocinio: false,
+          categoria: "Chisme",
+          texto: "El mejor atardecer de Popayán se ve subiendo por el puente del Humilladero con un buen salpicón.",
+          alias: "@patojito_pop",
+          zona: "Centro Histórico",
+          lat: 2.4441,
+          lng: -76.6052,
+          color: "cielo",
+          colorHex: "#38bdf8",
+          altoImpacto: false,
+          corona: false,
+          fueguitos: 14,
+          createdAtIso: nowIso
+        },
+        {
+          id: "seed-2",
+          codigo: "PYK-3188",
+          estado: "Aprobada",
+          tipo: "Colegios y Universidades",
+          esPatrocinio: false,
+          categoria: "Colegios y Universidades",
+          ambitoInstitucional: "universidad",
+          institucionNombre: "Universidad del Cauca (Unicauca)",
+          detalleAcademico: "Facultad de Ingeniería · Tulcán",
+          texto: "Confieso que me senté en la biblioteca de Tulcán toda la tarde solo para volver a verte pasar con tu cuaderno azul.",
+          alias: "Anónimo",
+          zona: "Sector Tulcán",
+          lat: 2.4463,
+          lng: -76.5986,
+          color: "lavanda",
+          colorHex: "#a78bfa",
+          altoImpacto: false,
+          corona: false,
+          fueguitos: 29,
+          createdAtIso: nowIso
+        },
+        {
+          id: "seed-3",
+          codigo: "PYK-7777",
+          estado: "Aprobada",
+          tipo: "Nota",
+          esPatrocinio: false,
+          categoria: "Dedicatoria",
+          texto: "Para la persona con la que compartí empanadas de pipián en el Parque Caldas bajo la lluvia: ojalá se repita este finde.",
+          alias: "@corazon_blanco",
+          zona: "Parque Caldas",
+          lat: 2.44188,
+          lng: -76.60634,
+          color: "dorado",
+          colorHex: "#f5c451",
+          altoImpacto: true,
+          corona: true,
+          fueguitos: 42,
+          createdAtIso: nowIso
+        },
+        {
+          id: "seed-4",
+          codigo: "PYK-9012",
+          estado: "Aprobada",
+          tipo: "Patrocinio",
+          esPatrocinio: true,
+          categoria: "Patrocinios",
+          promoNombre: "Café Caldas 2x1",
+          promoUrl: "https://instagram.com",
+          promoImagenDataUrl: CAFE_POSTER_URL,
+          promoPinGrande: true,
+          promoDestacado: true,
+          promoExtraVip: true,
+          texto: "2x1 en cappuccino caucano de 3 PM a 7 PM mostrando este pin de PatoyorkMap.",
+          alias: "Café Caldas 2x1",
+          zona: "Parque Caldas",
+          lat: 2.44135,
+          lng: -76.60575,
+          color: "dorado",
+          colorHex: "#f5c451",
+          altoImpacto: true,
+          corona: true,
+          fueguitos: 35,
+          expiraEnISO: plus30Iso,
+          createdAtIso: nowIso
+        },
+        {
+          id: "seed-5",
+          codigo: "PYK-9450",
+          estado: "Aprobada",
+          tipo: "Patrocinio",
+          esPatrocinio: true,
+          categoria: "Patrocinios",
+          promoNombre: "PatoBurger Campanario",
+          promoUrl: "https://instagram.com",
+          promoImagenDataUrl: BURGER_POSTER_URL,
+          promoPinGrande: true,
+          promoDestacado: true,
+          promoExtraVip: true,
+          texto: "Combo estudiante doble carne + papas artesanales por $18.900. ¡Pide hoy!",
+          alias: "PatoBurger Campanario",
+          zona: "Campanario",
+          lat: 2.45735,
+          lng: -76.59748,
+          color: "dorado",
+          colorHex: "#f5c451",
+          altoImpacto: true,
+          corona: true,
+          fueguitos: 51,
+          expiraEnISO: plus30Iso,
+          createdAtIso: nowIso
         }
+      ];
+
+      /* =========================================================================
+         4. ESTADO EN MEMORIA
+         ========================================================================= */
+      const appState = {
+        map: null,
+        markersLayer: null,
+        markersById: new Map(),
+        tempMarker: null,
+        allSubmissions: [...INITIAL_SUBMISSIONS],
+        likedIds: new Set(),
+        exploreFilter: "all",
+        exploreSearch: "",
+        mode: "nota",
+        selectedCat: "Chisme",
+        selectedCoords: { lat: POPAYAN_CENTER[0], lng: POPAYAN_CENTER[1] },
+        pickingFromModal: false,
+        promoImgDataUrl: "",
+        promoImgBytes: 0,
+        receiptDataUrl: "",
+        receiptBytes: 0,
+        countdownTimer: null,
+        lastGeneratedCode: ""
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(v) {
+        return String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatCOP(n) {
+        return "$" + (Number(n) || 0).toLocaleString("es-CO") + " COP";
+      }
+
+      function countWords(text) {
+        const clean = String(text || "").trim();
+        return clean ? clean.split(/\s+/).length : 0;
+      }
+
+      function isValidHttpsUrl(url) {
+        try {
+          return new URL(String(url || "").trim()).protocol === "https:";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function generatePykCode() {
+        const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+        let out = "";
+        for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return "PYK-" + out;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast(successMsg);
+        } catch (_) {
+          showToast("No se pudo copiar automáticamente.");
+        }
+      }
+
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        const R = 6371000;
+        const rad = (d) => (d * Math.PI) / 180;
+        const dLat = rad(lat2 - lat1);
+        const dLng = rad(lng2 - lng1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function detectVipZone(lat, lng) {
+        for (const z of ULTRA_VIP_ZONES) {
+          if (haversineMeters(lat, lng, z.lat, z.lng) <= z.radius) return z.name;
+        }
+        return "";
+      }
+
+      /* =========================================================================
+         5. MOTOR DE PRECIOS DINÁMICO (ZONA ULTRA VIP = $4.000 COP BASE)
+         ========================================================================= */
+      function getFormState() {
+        const checkedColor = document.querySelector('input[name="colorPlan"]:checked')?.value || "cielo";
         return {
-          mode: formState.mode,
-          base: plan.price,
-          baseLabel: formState.mode === "educacion" ? `Colegios/Univ. · ${plan.label}` : `Nota · ${plan.label}`,
-          extras,
-          total: plan.price,
-          esUltraVip,
-          zonaVip,
-          puedeCorona
+          mode: appState.mode,
+          color: checkedColor,
+          lat: appState.selectedCoords.lat,
+          lng: appState.selectedCoords.lng,
+          promoPinGrande: Boolean($("optPromoPin")?.checked),
+          promoDestacado: Boolean($("optPromoLink")?.checked),
+          promoExtraVip: Boolean($("optPromoVip")?.checked)
         };
       }
 
-      // Modo Patrocinio (30 días): $65.000 + $20.000 + $15.000 + $20.000 = $120.000 COP máx.
-      const extras = [];
-      if (formState.promoPinGrande) {
-        extras.push({ label: "Pin especial más grande + imagen", amount: PROMO_EXTRA_PIN_IMAGEN_COP });
+      function calcularCotizacion(fs = getFormState()) {
+        const plan = COLOR_PLANS[fs.color] || COLOR_PLANS.cielo;
+        const zonaVip = detectVipZone(fs.lat, fs.lng);
+        const esUltraVip = Boolean(zonaVip);
+
+        if (fs.mode !== "patrocinio") {
+          const recargoZonaVip = esUltraVip ? ULTRA_VIP_EXTRA_NOTA_COP : 0;
+          const puedeCorona = esUltraVip && plan.key === "dorado";
+          const extras = [];
+          if (esUltraVip) extras.push({ label: `Recargo Zona Ultra VIP (${zonaVip})`, amount: recargoZonaVip });
+          if (puedeCorona) extras.push({ label: `Coronita 👑 (${zonaVip})`, amount: 0 });
+
+          return {
+            base: plan.price,
+            baseLabel: fs.mode === "educacion" ? `Colegios/Univ. · ${plan.label}` : `Nota · ${plan.label}`,
+            extras,
+            recargoZonaVip,
+            total: plan.price + recargoZonaVip,
+            esUltraVip,
+            zonaVip,
+            puedeCorona,
+            aplicaExtraVip: false
+          };
+        }
+
+        const aplicaExtraVip = esUltraVip || fs.promoExtraVip;
+        const extras = [];
+        if (fs.promoPinGrande) extras.push({ label: "Pin especial más grande + imagen", amount: PROMO_EXTRA_PIN_IMAGEN_COP });
+        if (fs.promoDestacado) extras.push({ label: "Link clicable + destacado en listado", amount: PROMO_EXTRA_LINK_DESTAQUE_COP });
+        if (aplicaExtraVip) {
+          extras.push({
+            label: esUltraVip ? `Zona Ultra VIP obligatoria (${zonaVip} 👑)` : "Extra VIP (👑) / dorado o alto impacto",
+            amount: PROMO_EXTRA_VIP_COP
+          });
+        }
+
+        return {
+          base: PROMO_BASE_COP,
+          baseLabel: "Base Patrocinio (30 días)",
+          extras,
+          recargoZonaVip: esUltraVip ? PROMO_EXTRA_VIP_COP : 0,
+          total: PROMO_BASE_COP + extras.reduce((s, e) => s + e.amount, 0),
+          esUltraVip,
+          zonaVip,
+          puedeCorona: esUltraVip && aplicaExtraVip,
+          aplicaExtraVip
+        };
       }
-      if (formState.promoDestacado) {
-        extras.push({ label: "Link clicable + destacado en listado", amount: PROMO_EXTRA_LINK_DESTAQUE_COP });
-      }
-      if (formState.promoExtraVip) {
-        extras.push({ label: "Extra VIP (👑) / dorado o alto impacto", amount: PROMO_EXTRA_VIP_COP });
-      }
 
-      const total = PROMO_BASE_COP + extras.reduce((sum, e) => sum + e.amount, 0);
-      const puedeCorona = esUltraVip && formState.promoExtraVip;
+      function refreshQuoteUI() {
+        const fs = getFormState();
+        const q = calcularCotizacion(fs);
 
-      return {
-        mode: "patrocinio",
-        base: PROMO_BASE_COP,
-        baseLabel: "Base Patrocinio (30 días)",
-        extras,
-        total,
-        esUltraVip,
-        zonaVip,
-        puedeCorona
-      };
-    }
+        const optVip = $("optPromoVip");
+        const optVipLabel = $("optPromoVipLabel");
+        if (optVip) {
+          if (fs.mode === "patrocinio" && q.esUltraVip) {
+            optVip.checked = true;
+            optVip.disabled = true;
+            if (optVipLabel) optVipLabel.textContent = `Zona Ultra VIP (${q.zonaVip} 👑) · Obligatorio en esta zona`;
+          } else {
+            optVip.disabled = false;
+            if (optVipLabel) optVipLabel.textContent = "Extra Zona Ultra VIP (👑) / dorado o alto impacto";
+          }
+        }
 
-    function refreshQuoteUI() {
-      const fs = getFormState();
-      const q = calcularCotizacion(fs);
-
-      const breakdownEl = $("quoteBreakdown");
-      if (breakdownEl) {
-        const rows = [
+        $("quoteBreakdown").innerHTML = [
           `<div class="quote-row"><span>${escapeHtml(q.baseLabel)}</span><strong>${escapeHtml(formatCOP(q.base))}</strong></div>`,
           ...q.extras.map((e) =>
             `<div class="quote-row"><span>+ ${escapeHtml(e.label)}</span><strong>${e.amount > 0 ? "+" + escapeHtml(formatCOP(e.amount)) : "Incluida"}</strong></div>`
           )
-        ];
-        breakdownEl.innerHTML = rows.join("");
-      }
+        ].join("");
 
-      if ($("quoteTotalDisplay")) $("quoteTotalDisplay").textContent = formatCOP(q.total);
+        $("quoteTotalDisplay").textContent = formatCOP(q.total);
 
-      const vipNotice = $("vipNotice");
-      if (vipNotice) {
+        const vipNotice = $("vipNotice");
         if (q.esUltraVip) {
           vipNotice.classList.remove("hidden");
-          vipNotice.textContent = q.puedeCorona
-            ? `👑 Zona Ultra VIP activa (${q.zonaVip}): tu publicación lucirá la coronita VIP.`
-            : fs.mode === "patrocinio"
-            ? `👑 Ubicación en zona Ultra VIP (${q.zonaVip}). Activa el Extra VIP para incluir la coronita.`
-            : `👑 Ubicación en zona Ultra VIP (${q.zonaVip}). Elige color Dorado ($4.000) para activar la coronita.`;
+          vipNotice.textContent = fs.mode === "patrocinio"
+            ? `👑 Zona Ultra VIP (${q.zonaVip}): se aplica automáticamente el extra VIP de +${formatCOP(PROMO_EXTRA_VIP_COP)} y la coronita 👑.`
+            : q.puedeCorona
+            ? `👑 Zona Ultra VIP (${q.zonaVip}): recargo Zona VIP (+${formatCOP(q.recargoZonaVip)}) y coronita 👑 activa con Dorado VIP.`
+            : `👑 Zona Ultra VIP (${q.zonaVip}): tarifa base de ${formatCOP(ULTRA_VIP_BASE_NOTA_COP)} (+${formatCOP(q.recargoZonaVip)} sobre zona normal).`;
         } else {
           vipNotice.classList.add("hidden");
         }
+
+        document.querySelectorAll("[data-color-card]").forEach((card) => {
+          card.classList.toggle("selected", card.getAttribute("data-color-card") === fs.color);
+        });
       }
 
-      // Actualizar estado visual de tarjetas de color
-      document.querySelectorAll("[data-color-card]").forEach((card) => {
-        const key = card.getAttribute("data-color-card");
-        card.classList.toggle("selected", key === fs.color);
-      });
-    }
-
-    /* =========================================================================
-       5. COMPRESIÓN DE IMÁGENES EN CLIENTE (<canvas> JPEG 0.65)
-       ========================================================================= */
-    function compressImageFile(file, maxWidth = 650, quality = 0.65, maxOutBytes = 680000) {
-      return new Promise((resolve, reject) => {
-        try {
+      /* =========================================================================
+         6. COMPRESIÓN DE IMÁGENES EN CLIENTE (CANVAS JPEG 0.65)
+         ========================================================================= */
+      function compressImageFile(file, maxWidth = 650, quality = 0.65) {
+        return new Promise((resolve, reject) => {
           if (!file || !file.type.startsWith("image/")) {
-            return reject(new Error("Selecciona un archivo de imagen válido (JPG, PNG o WebP)."));
+            return reject(new Error("Selecciona una imagen válida (JPG, PNG o WebP)."));
           }
           if (file.size > 8 * 1024 * 1024) {
-            return reject(new Error("La imagen supera 8 MB. Elige una captura más liviana."));
+            return reject(new Error("La imagen supera 8 MB."));
           }
-
           const reader = new FileReader();
           reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
           reader.onload = (ev) => {
             const img = new Image();
-            img.onerror = () => reject(new Error("Imagen dañada o no soportada."));
+            img.onerror = () => reject(new Error("Imagen no soportada."));
             img.onload = () => {
-              try {
-                let w = img.width;
-                let h = img.height;
-                if (w > maxWidth) {
-                  h = Math.round((h * maxWidth) / w);
-                  w = maxWidth;
-                }
-                const canvas = document.createElement("canvas");
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext("2d");
-                ctx.fillStyle = "#ffffff";
-                ctx.fillRect(0, 0, w, h);
-                ctx.drawImage(img, 0, 0, w, h);
-
-                const dataUrl = canvas.toDataURL("image/jpeg", quality);
-                const approxBytes = Math.ceil((dataUrl.length * 3) / 4);
-                if (!dataUrl.startsWith("data:image/")) {
-                  return reject(new Error("Error al generar imagen comprimida."));
-                }
-                if (approxBytes > maxOutBytes) {
-                  return reject(new Error(`La imagen comprimida pesa ${Math.round(approxBytes / 1024)} KB (máx. ${Math.round(maxOutBytes / 1024)} KB). Recorta o sube una más liviana.`));
-                }
-                resolve({ dataUrl, bytes: approxBytes });
-              } catch (canvasErr) {
-                reject(new Error("Error comprimiendo la imagen."));
+              let w = img.width;
+              let h = img.height;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
               }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              const bytes = Math.ceil((dataUrl.length * 3) / 4);
+              resolve({ dataUrl, bytes });
             };
             img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    /* =========================================================================
-       6. MAPA LEAFLET 1.9.4 (OPENSTREETMAP SIN API KEY)
-       ========================================================================= */
-    function initMap() {
-      try {
-        const map = L.map("map", {
-          center: POPAYAN_CENTER,
-          zoom: 14,
-          zoomControl: true
         });
+      }
 
-        const primaryTiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      /* =========================================================================
+         7. MAPA LEAFLET + MARCADORES + EXPLORADOR
+         ========================================================================= */
+      function initMap() {
+        const map = L.map("map", { center: POPAYAN_CENTER, zoom: 14, zoomControl: true });
+
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
           attribution: "&copy; OpenStreetMap"
-        });
+        }).addTo(map);
 
-        let fallbackLoaded = false;
-        primaryTiles.on("tileerror", () => {
-          if (fallbackLoaded) return;
-          fallbackLoaded = true;
-          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            subdomains: ["a", "b", "c"],
-            maxZoom: 19,
-            attribution: "&copy; OpenStreetMap"
-          }).addTo(map);
-        });
-        primaryTiles.addTo(map);
-
-        // 3 Zonas Ultra VIP
         ULTRA_VIP_ZONES.forEach((z) => {
           L.circle([z.lat, z.lng], {
             radius: z.radius,
             color: "#f5c451",
-            weight: 1.8,
+            weight: 2,
             dashArray: "6 6",
             fillColor: "#f5c451",
-            fillOpacity: 0.1
+            fillOpacity: 0.12
           })
-            .bindTooltip(`👑 Zona Ultra VIP · ${z.name}`, { direction: "top" })
+            .bindTooltip(`👑 Zona Ultra VIP · ${z.name} (desde $4.000 COP)`, { direction: "top" })
             .addTo(map);
         });
 
         appState.map = map;
         appState.markersLayer = L.layerGroup().addTo(map);
 
-        map.on("click", (ev) => {
-          try {
-            setSelectedPoint(ev.latlng.lat, ev.latlng.lng, true);
-          } catch (err) {
-            console.error(err);
-          }
-        });
-      } catch (err) {
-        console.error("Error inicializando mapa:", err);
+        map.on("click", (ev) => setSelectedPoint(ev.latlng.lat, ev.latlng.lng, true));
       }
-    }
 
-    function setSelectedPoint(lat, lng, showBottomBar = true) {
-      appState.selectedCoords = { lat, lng };
-      const vip = detectVipZone(lat, lng);
+      function setSelectedPoint(lat, lng, showBottomBar = true) {
+        appState.selectedCoords = { lat, lng };
+        const vip = detectVipZone(lat, lng);
 
-      if (appState.map) {
         if (appState.tempMarker) {
           appState.tempMarker.setLatLng([lat, lng]);
         } else {
@@ -2023,882 +1693,501 @@
             zIndexOffset: 900
           }).addTo(appState.map);
         }
-      }
 
-      if ($("modalCoordsText")) {
         $("modalCoordsText").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-      }
-      if (vip && $("inputZona") && !$("inputZona").value.trim()) {
-        $("inputZona").value = vip;
-      }
+        if (vip && !$("inputZona").value.trim()) $("inputZona").value = vip;
 
-      if (appState.pickingFromModal) {
-        appState.pickingFromModal = false;
-        $("pickingBanner")?.classList.remove("visible");
-        openPublishModal();
-        refreshQuoteUI();
-        return;
-      }
-
-      if (showBottomBar) {
-        if ($("pickTitle")) {
-          $("pickTitle").textContent = vip ? `👑 Zona Ultra VIP: ${vip}` : "Punto marcado en Popayán";
+        if (appState.pickingFromModal) {
+          appState.pickingFromModal = false;
+          $("pickingBanner").classList.remove("visible");
+          openPublishModal();
+          refreshQuoteUI();
+          return;
         }
-        if ($("pickCoords")) {
+
+        if (showBottomBar) {
+          $("pickTitle").textContent = vip
+            ? `👑 Zona Ultra VIP: ${vip} (desde $4.000 COP)`
+            : "Punto seleccionado en Popayán";
           $("pickCoords").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          $("pickBar").classList.add("visible");
         }
-        $("pickBar")?.classList.add("visible");
+        refreshQuoteUI();
       }
 
-      refreshQuoteUI();
-    }
-
-    /* =========================================================================
-       7. RENDERIZADO DE MARCADORES APROBADOS Y EXPLORADOR
-       ========================================================================= */
-    function getLikedSet() {
-      try {
-        return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]"));
-      } catch (_) {
-        return new Set();
+      function getApprovedItems() {
+        return appState.allSubmissions.filter((x) => x.estado === "Aprobada");
       }
-    }
 
-    function markLiked(id) {
-      try {
-        const s = getLikedSet();
-        s.add(id);
-        localStorage.setItem(LIKED_KEY, JSON.stringify(Array.from(s)));
-      } catch (_) {}
-    }
+      function renderApprovedOnMap() {
+        appState.markersLayer.clearLayers();
+        appState.markersById.clear();
 
-    async function handleFireReaction(docId, btnEl) {
-      try {
-        const liked = getLikedSet();
-        if (liked.has(docId)) {
-          showToast("Ya le diste 🔥 a esta publicación.");
-          return;
-        }
-        markLiked(docId);
-        if (btnEl) {
-          btnEl.classList.add("liked");
-          const span = btnEl.querySelector("span");
-          if (span) span.textContent = String((Number(span.textContent) || 0) + 1);
-        }
-        if (appState.db) {
-          await updateDoc(doc(appState.db, COLLECTION_NAME, docId), {
-            fueguitos: increment(1)
+        const approved = getApprovedItems();
+        $("liveText").textContent = `${approved.length} en el mapa`;
+
+        approved.forEach((item) => {
+          const isPromo = Boolean(item.esPatrocinio);
+          const isEdu = Boolean(item.institucionNombre);
+          const isLiked = appState.likedIds.has(item.id);
+          const dateStr = new Date(item.createdAtIso).toLocaleDateString("es-CO", { day: "2-digit", month: "short" });
+
+          let icon;
+          if (isPromo) {
+            const size = item.promoPinGrande !== false ? 50 : 40;
+            icon = L.divIcon({
+              className: "",
+              html: `
+                <div class="pyk-promo-pin" style="width:${size}px; height:${size}px;">
+                  ${item.corona ? `<span class="pyk-pin-crown">👑</span>` : ""}
+                  <img src="${escapeHtml(item.promoImagenDataUrl)}" alt="" />
+                  <span class="pyk-promo-pill">PROMO</span>
+                </div>
+              `,
+              iconSize: [size, size],
+              iconAnchor: [size / 2, size / 2]
+            });
+          } else {
+            const size = item.color === "dorado" ? 28 : (item.altoImpacto ? 25 : 22);
+            const glowClass = item.color === "dorado" ? "glow" : (item.color === "magenta" ? "glow-magenta" : "");
+            icon = L.divIcon({
+              className: "",
+              html: `
+                <div class="pyk-pin ${glowClass}" style="width:${size}px; height:${size}px; background:${item.colorHex};">
+                  ${item.corona ? `<span class="pyk-pin-crown">👑</span>` : ""}
+                </div>
+              `,
+              iconSize: [size, size],
+              iconAnchor: [size / 2, size / 2]
+            });
+          }
+
+          const marker = L.marker([item.lat, item.lng], {
+            icon,
+            zIndexOffset: isPromo ? 500 : (item.color === "dorado" ? 300 : 100)
           });
-        }
-      } catch (err) {
-        console.error("Error incrementando fueguitos:", err);
-      }
-    }
 
-    function buildMarkerForItem(item) {
-      const isPromo = Boolean(item.esPatrocinio || item.tipo === "Patrocinio");
-      const lat = Number(item.lat ?? item.coords?.lat);
-      const lng = Number(item.lng ?? item.coords?.lng);
-      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+          let popupHtml = "";
+          if (isPromo) {
+            const expDate = item.expiraEnISO
+              ? new Date(item.expiraEnISO).toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" })
+              : "";
+            popupHtml = `
+              <div class="popup-card">
+                <div class="popup-badges">
+                  <span class="badge badge-gold">Patrocinio ${item.corona ? "👑" : ""}</span>
+                  <span class="badge">${escapeHtml(item.zona)}</span>
+                </div>
+                <img src="${escapeHtml(item.promoImagenDataUrl)}" alt="${escapeHtml(item.promoNombre)}" class="popup-promo-img" />
+                <strong style="font-size:0.96rem;">${escapeHtml(item.promoNombre)}</strong>
+                <p class="popup-text">${escapeHtml(item.texto)}</p>
+                <div class="popup-meta"><span>Válido hasta ${escapeHtml(expDate)}</span></div>
+                <div class="popup-footer">
+                  <button type="button" class="fire-btn ${isLiked ? "liked" : ""}" data-fire-id="${escapeHtml(item.id)}">🔥 <span>${item.fueguitos}</span></button>
+                  ${isValidHttpsUrl(item.promoUrl) ? `<a href="${escapeHtml(item.promoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Ver promo</a>` : ""}
+                </div>
+              </div>
+            `;
+          } else {
+            popupHtml = `
+              <div class="popup-card">
+                <div class="popup-badges">
+                  <span class="badge ${isEdu ? "badge-mint" : "badge-sky"}">${escapeHtml(isEdu ? item.institucionNombre : item.categoria)}</span>
+                  ${item.corona ? `<span class="badge badge-gold">👑 Ultra VIP</span>` : ""}
+                  <span class="badge">${escapeHtml(item.zona)}</span>
+                </div>
+                ${item.detalleAcademico ? `<div style="font-size:0.74rem; color:var(--mint); font-weight:600;">${escapeHtml(item.detalleAcademico)}</div>` : ""}
+                <p class="popup-text">${escapeHtml(item.texto)}</p>
+                <div class="popup-meta"><strong>${escapeHtml(item.alias)}</strong><span>${escapeHtml(dateStr)}</span></div>
+                <div class="popup-footer">
+                  <button type="button" class="fire-btn ${isLiked ? "liked" : ""}" data-fire-id="${escapeHtml(item.id)}">🔥 <span>${item.fueguitos}</span></button>
+                  <span style="font-size:0.72rem; color:var(--muted);">${escapeHtml(item.codigo)}</span>
+                </div>
+              </div>
+            `;
+          }
 
-      const plan = COLOR_PLANS[item.color] || COLOR_PLANS.cielo;
-      const hex = item.colorHex || plan.hex;
-      const hasCrown = Boolean(item.corona || item.coronita);
-      const fires = Number(item.fueguitos) || 0;
-      const isLiked = getLikedSet().has(item.id);
-      const dateStr = item.createdAtIso || item.createdAtISO
-        ? new Date(item.createdAtIso || item.createdAtISO).toLocaleDateString("es-CO", { day: "2-digit", month: "short" })
-        : "";
-
-      let icon;
-      if (isPromo) {
-        const big = item.promoPinGrande !== false;
-        const size = big ? 50 : 40;
-        const showImg = big && item.promoImagenDataUrl;
-        const inner = showImg
-          ? `<img src="${escapeHtml(item.promoImagenDataUrl)}" alt="" />`
-          : `<span style="font-size:11px; font-weight:900; color:#f5c451;">VIP</span>`;
-        icon = L.divIcon({
-          className: "",
-          html: `
-            <div class="pyk-promo-pin" style="width:${size}px; height:${size}px; border-color:${item.promoExtraVip ? "#f5c451" : "#38bdf8"};">
-              ${hasCrown ? `<span class="pyk-pin-crown">👑</span>` : ""}
-              ${inner}
-              <span class="pyk-promo-pill">PROMO</span>
-            </div>
-          `,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2]
-        });
-      } else {
-        const size = item.color === "dorado" ? 28 : (item.altoImpacto ? 25 : 22);
-        const glowClass = item.color === "dorado" ? "glow" : (item.color === "magenta" ? "glow-magenta" : "");
-        icon = L.divIcon({
-          className: "",
-          html: `
-            <div class="pyk-pin ${glowClass}" style="width:${size}px; height:${size}px; background:${hex};">
-              ${hasCrown ? `<span class="pyk-pin-crown">👑</span>` : ""}
-            </div>
-          `,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2]
-        });
-      }
-
-      const marker = L.marker([lat, lng], {
-        icon,
-        zIndexOffset: isPromo ? 500 : (item.color === "dorado" ? 300 : 100)
-      });
-
-      // Contenido del Popup
-      let popupHtml = "";
-      if (isPromo) {
-        const expDate = item.expiraEnISO
-          ? new Date(item.expiraEnISO).toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" })
-          : "";
-        const safeUrl = isValidHttpsUrl(item.promoUrl) && item.promoDestacado !== false ? item.promoUrl.trim() : "";
-        popupHtml = `
-          <div class="popup-card">
-            <div class="popup-badges">
-              <span class="badge badge-gold">Patrocinio ${hasCrown ? "👑" : ""}</span>
-              ${item.zona ? `<span class="badge">${escapeHtml(item.zona)}</span>` : ""}
-            </div>
-            ${item.promoImagenDataUrl ? `<img src="${escapeHtml(item.promoImagenDataUrl)}" alt="${escapeHtml(item.promoNombre)}" class="popup-promo-img" />` : ""}
-            <strong style="font-size:0.96rem;">${escapeHtml(item.promoNombre || "Promoción local")}</strong>
-            ${item.texto ? `<p class="popup-text">${escapeHtml(item.texto)}</p>` : ""}
-            <div class="popup-meta">
-              <span>${expDate ? "Válido hasta " + escapeHtml(expDate) : "Patrocinio activo"}</span>
-            </div>
-            <div class="popup-footer">
-              <button type="button" class="fire-btn ${isLiked ? "liked" : ""}" data-fire-id="${escapeHtml(item.id)}">
-                🔥 <span>${fires}</span>
-              </button>
-              ${safeUrl ? `
-                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <span>Ver promo</span>
-                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-                </a>
-              ` : ""}
-            </div>
-          </div>
-        `;
-      } else {
-        const isEdu = Boolean(item.institucionNombre || item.ambitoInstitucional);
-        const catLabel = isEdu ? item.institucionNombre : (item.categoria || "Nota");
-        popupHtml = `
-          <div class="popup-card">
-            <div class="popup-badges">
-              <span class="badge ${isEdu ? "badge-mint" : "badge-sky"}">${escapeHtml(catLabel)}</span>
-              ${hasCrown ? `<span class="badge badge-gold">👑 Ultra VIP</span>` : ""}
-              ${item.zona ? `<span class="badge">${escapeHtml(item.zona)}</span>` : ""}
-            </div>
-            ${item.detalleAcademico ? `<div style="font-size:0.74rem; color:var(--mint); font-weight:600;">${escapeHtml(item.detalleAcademico)}</div>` : ""}
-            <p class="popup-text">${escapeHtml(item.texto || item.mensaje || "")}</p>
-            <div class="popup-meta">
-              <strong>${escapeHtml(item.alias || "Anónimo")}</strong>
-              <span>${escapeHtml(dateStr)}</span>
-            </div>
-            <div class="popup-footer">
-              <button type="button" class="fire-btn ${isLiked ? "liked" : ""}" data-fire-id="${escapeHtml(item.id)}">
-                🔥 <span>${fires}</span>
-              </button>
-              <span style="font-size:0.72rem; color:var(--muted);">${escapeHtml(item.codigo || "")}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      marker.bindPopup(popupHtml, { maxWidth: 300 });
-      marker.on("popupopen", (ev) => {
-        const fireBtn = ev.popup.getElement()?.querySelector("[data-fire-id]");
-        if (fireBtn) {
-          safeOn(fireBtn, "click", () => handleFireReaction(item.id, fireBtn));
-        }
-      });
-
-      return marker;
-    }
-
-    function renderApprovedOnMap() {
-      if (!appState.map || !appState.markersLayer) return;
-      appState.markersLayer.clearLayers();
-      appState.markersById.clear();
-
-      appState.approvedItems.forEach((item) => {
-        const m = buildMarkerForItem(item);
-        if (m) {
-          m.addTo(appState.markersLayer);
-          appState.markersById.set(item.id, m);
-        }
-      });
-    }
-
-    function renderExploreList() {
-      const listEl = $("exploreList");
-      if (!listEl) return;
-
-      const q = appState.exploreSearch.trim().toLowerCase();
-      const filtered = appState.approvedItems.filter((item) => {
-        const isPromo = Boolean(item.esPatrocinio || item.tipo === "Patrocinio");
-        const isEdu = Boolean(item.institucionNombre || item.ambitoInstitucional);
-
-        if (appState.exploreFilter === "patrocinio" && !isPromo) return false;
-        if (appState.exploreFilter === "educacion" && !isEdu) return false;
-        if (appState.exploreFilter === "nota" && (isPromo || isEdu)) return false;
-
-        if (!q) return true;
-        const hay = [
-          item.promoNombre, item.texto, item.mensaje, item.alias,
-          item.zona, item.categoria, item.institucionNombre, item.detalleAcademico
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
-      });
-
-      // Patrocinios destacados arriba
-      filtered.sort((a, b) => {
-        const aTop = (a.esPatrocinio && a.promoDestacado !== false) ? 1 : 0;
-        const bTop = (b.esPatrocinio && b.promoDestacado !== false) ? 1 : 0;
-        if (aTop !== bTop) return bTop - aTop;
-        return Date.parse(b.createdAtIso || b.createdAtISO || 0) - Date.parse(a.createdAtIso || a.createdAtISO || 0);
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--muted); font-size:0.86rem;">No hay publicaciones aprobadas en este filtro todavía.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map((item) => {
-        const isPromo = Boolean(item.esPatrocinio || item.tipo === "Patrocinio");
-        const isEdu = Boolean(item.institucionNombre || item.ambitoInstitucional);
-        const title = isPromo ? (item.promoNombre || "Patrocinio") : (isEdu ? item.institucionNombre : (item.categoria || "Nota"));
-        return `
-          <article class="explore-item ${isPromo ? "is-promo" : ""}" data-fly-id="${escapeHtml(item.id)}">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <span class="badge ${isPromo ? "badge-gold" : (isEdu ? "badge-mint" : "badge-sky")}">
-                ${escapeHtml(title)} ${item.corona ? "👑" : ""}
-              </span>
-              <span style="font-size:0.74rem; color:var(--gold); font-weight:700;">🔥 ${Number(item.fueguitos) || 0}</span>
-            </div>
-            <p style="margin:0; font-size:0.84rem; color:var(--text);">${escapeHtml((item.texto || item.mensaje || "").slice(0, 120))}</p>
-            <div style="font-size:0.73rem; color:var(--muted); display:flex; justify-content:space-between;">
-              <span>${escapeHtml(item.zona || "Popayán")}</span>
-              <span>${escapeHtml(item.alias || (isPromo ? "Patrocinio 30d" : "Anónimo"))}</span>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    /* =========================================================================
-       8. CONEXIÓN FIREBASE FIRESTORE 10.14.1 (SOLO APROBADAS, SIN DEMO)
-       ========================================================================= */
-    function processSnapshotDocs(rawList) {
-      const now = Date.now();
-      const approved = rawList.filter((item) => {
-        if (normalizeStatus(item.estado) !== "Aprobada") return false;
-        if (item.esPatrocinio && item.expiraEnISO) {
-          const expMs = Date.parse(item.expiraEnISO);
-          if (Number.isFinite(expMs) && expMs < now) return false;
-        }
-        return true;
-      });
-      appState.approvedItems = approved;
-      renderApprovedOnMap();
-      renderExploreList();
-
-      if ($("liveDot")) $("liveDot").classList.add("ok");
-      if ($("liveText")) $("liveText").textContent = `${approved.length} en el mapa`;
-    }
-
-    function initFirebase() {
-      try {
-        const app = initializeApp(firebaseConfig);
-        appState.db = getFirestore(app);
-
-        onSnapshot(
-          collection(appState.db, COLLECTION_NAME),
-          (snap) => {
-            try {
-              const all = [];
-              snap.forEach((d) => all.push({ id: d.id, ...d.data() }));
-              try {
-                localStorage.setItem(BACKUP_KEY, JSON.stringify(all));
-              } catch (_) {}
-              processSnapshotDocs(all);
-            } catch (e) {
-              console.error("Error procesando snapshot:", e);
+          marker.bindPopup(popupHtml, { maxWidth: 300 });
+          marker.on("popupopen", (ev) => {
+            const fireBtn = ev.popup.getElement()?.querySelector("[data-fire-id]");
+            if (fireBtn) {
+              fireBtn.addEventListener("click", () => {
+                if (appState.likedIds.has(item.id)) {
+                  showToast("Ya le diste 🔥 a esta publicación.");
+                  return;
+                }
+                appState.likedIds.add(item.id);
+                item.fueguitos += 1;
+                fireBtn.classList.add("liked");
+                fireBtn.querySelector("span").textContent = String(item.fueguitos);
+                renderExploreList();
+              });
             }
-          },
-          (err) => {
-            console.error("Error Firestore onSnapshot:", err);
-            if ($("liveText")) $("liveText").textContent = "Respaldo local";
-            try {
-              const cached = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
-              if (Array.isArray(cached)) processSnapshotDocs(cached);
-            } catch (_) {}
-          }
-        );
-      } catch (err) {
-        console.error("Error iniciando Firebase:", err);
-        if ($("liveText")) $("liveText").textContent = "Sin conexión";
-      }
-    }
+          });
 
-    /* =========================================================================
-       9. MODAL PUBLICAR, PESTAÑAS, ENVÍO Y TEMPORIZADOR 10S + ADELANTAR
-       ========================================================================= */
-    function populateInstitutions(ambito) {
-      const sel = $("eduInstitucion");
-      if (!sel) return;
-      const list = POPAYAN_INSTITUTIONS[ambito] || POPAYAN_INSTITUTIONS.colegio;
-      sel.innerHTML = list.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
-      toggleOtherInstitution();
-    }
-
-    function toggleOtherInstitution() {
-      const val = $("eduInstitucion")?.value || "";
-      $("eduOtroWrap")?.classList.toggle("hidden", !val.startsWith("Otro"));
-    }
-
-    function switchMode(mode) {
-      appState.mode = mode;
-      document.querySelectorAll(".mode-tab").forEach((t) => {
-        t.classList.toggle("active", t.getAttribute("data-mode") === mode);
-      });
-      $("secNota")?.classList.toggle("hidden", mode !== "nota");
-      $("secEducacion")?.classList.toggle("hidden", mode !== "educacion");
-      $("secPatrocinio")?.classList.toggle("hidden", mode !== "patrocinio");
-      $("secColores")?.classList.toggle("hidden", mode === "patrocinio");
-      $("aliasFieldWrap")?.classList.toggle("hidden", mode === "patrocinio");
-
-      if ($("textoLabel")) {
-        $("textoLabel").textContent = mode === "patrocinio"
-          ? "Descripción corta (opcional, máx. 45 palabras)"
-          : "Tu mensaje en el mapa *";
-      }
-      refreshQuoteUI();
-    }
-
-    function setFormAlert(msg) {
-      const el = $("formAlert");
-      if (!el) return;
-      if (!msg) {
-        el.classList.add("hidden");
-        el.textContent = "";
-      } else {
-        el.textContent = msg;
-        el.classList.remove("hidden");
-      }
-    }
-
-    function openPublishModal() {
-      $("publishForm")?.classList.remove("hidden");
-      $("waitView")?.classList.add("hidden");
-      $("doneView")?.classList.add("hidden");
-      setFormAlert("");
-      $("publishModal")?.classList.add("open");
-      $("publishModal")?.setAttribute("aria-hidden", "false");
-      refreshQuoteUI();
-    }
-
-    function closePublishModal() {
-      clearInterval(appState.countdownTimer);
-      $("publishModal")?.classList.remove("open");
-      $("publishModal")?.setAttribute("aria-hidden", "true");
-    }
-
-    function showDoneScreen() {
-      clearInterval(appState.countdownTimer);
-      $("waitView")?.classList.add("hidden");
-      $("doneView")?.classList.remove("hidden");
-      if ($("finalCodeDisplay")) $("finalCodeDisplay").textContent = appState.lastGeneratedCode;
-    }
-
-    function startVerificationCountdown(code) {
-      appState.lastGeneratedCode = code;
-      $("publishForm")?.classList.add("hidden");
-      $("doneView")?.classList.add("hidden");
-      $("waitView")?.classList.remove("hidden");
-
-      let seconds = 10;
-      if ($("countdownNum")) $("countdownNum").textContent = String(seconds);
-
-      clearInterval(appState.countdownTimer);
-      appState.countdownTimer = setInterval(() => {
-        seconds--;
-        if ($("countdownNum")) $("countdownNum").textContent = String(Math.max(0, seconds));
-        if (seconds <= 0) {
-          showDoneScreen();
-        }
-      }, 1000);
-    }
-
-    async function handlePublishSubmit(ev) {
-      ev.preventDefault();
-      if (appState.isSubmitting) return;
-      setFormAlert("");
-
-      const fs = getFormState();
-      const quote = calcularCotizacion(fs);
-      const texto = ($("inputTexto")?.value || "").trim();
-      const words = countWords(texto);
-
-      if (fs.mode !== "patrocinio" && words === 0) {
-        setFormAlert("Escribe el mensaje que quieres publicar en el mapa.");
-        return;
-      }
-      if (words > 45) {
-        setFormAlert(`Tu mensaje tiene ${words} palabras. El máximo permitido es 45 palabras.`);
-        return;
-      }
-
-      // Validaciones por modo
-      let ambitoInstitucional = null;
-      let institucionNombre = null;
-      let detalleAcademico = null;
-      let promoNombre = null;
-      let promoUrl = null;
-      let duracionDias = null;
-      let expiraEnISO = null;
-
-      if (fs.mode === "educacion") {
-        ambitoInstitucional = $("eduAmbito")?.value || "colegio";
-        const selInst = $("eduInstitucion")?.value || "";
-        if (selInst.startsWith("Otro")) {
-          institucionNombre = ($("eduOtroInput")?.value || "").trim();
-          if (!institucionNombre) {
-            setFormAlert("Escribe el nombre del colegio o universidad.");
-            return;
-          }
-        } else {
-          institucionNombre = selInst;
-        }
-        detalleAcademico = ($("eduDetalle")?.value || "").trim() || null;
-      }
-
-      if (fs.mode === "patrocinio") {
-        promoNombre = ($("promoNombre")?.value || "").trim();
-        promoUrl = ($("promoUrl")?.value || "").trim();
-        if (!promoNombre) {
-          setFormAlert("Ingresa el nombre de la promoción o negocio.");
-          return;
-        }
-        if (promoUrl && !isValidHttpsUrl(promoUrl)) {
-          setFormAlert("El link de promoción debe ser una URL válida que empiece con https://");
-          return;
-        }
-        if (fs.promoDestacado && !promoUrl) {
-          setFormAlert("Ingresa tu enlace https:// para activar Link clicable + destacado.");
-          return;
-        }
-        if (!appState.promoImgDataUrl.startsWith("data:image/")) {
-          setFormAlert("Debes subir la imagen de la promoción (obligatoria en Patrocinio).");
-          return;
-        }
-        duracionDias = PROMO_DURATION_DAYS;
-        expiraEnISO = new Date(Date.now() + PROMO_DURATION_DAYS * 24 * 60 * 60 * 1000).toISOString();
-      }
-
-      // Bloqueo estricto sin comprobante de pago
-      if (!appState.receiptDataUrl.startsWith("data:image/")) {
-        setFormAlert("Debes adjuntar la imagen del comprobante de pago a @CVT981 antes de enviar.");
-        return;
-      }
-
-      if (!$("checkTerms")?.checked) {
-        setFormAlert("Debes aceptar los Términos y Condiciones para continuar.");
-        return;
-      }
-
-      const plan = COLOR_PLANS[fs.color] || COLOR_PLANS.cielo;
-      const nowISO = new Date().toISOString();
-      const codigo = generatePykCode();
-      const zona = ($("inputZona")?.value || "").trim() || quote.zonaVip || "Popayán";
-      const alias = fs.mode === "patrocinio" ? promoNombre : (($("inputAlias")?.value || "").trim() || "Anónimo");
-
-      const payload = {
-        codigo,
-        estado: "Pendiente",
-        tipo: fs.mode === "patrocinio" ? "Patrocinio" : (fs.mode === "educacion" ? "Colegios y Universidades" : "Nota"),
-        esPatrocinio: fs.mode === "patrocinio",
-        categoria: fs.mode === "patrocinio" ? "Patrocinios" : (fs.mode === "educacion" ? "Colegios y Universidades" : appState.selectedCat),
-        texto,
-        mensaje: texto,
-        alias,
-        zona,
-        lat: Number(fs.lat.toFixed(6)),
-        lng: Number(fs.lng.toFixed(6)),
-        coords: { lat: Number(fs.lat.toFixed(6)), lng: Number(fs.lng.toFixed(6)) },
-        color: fs.mode === "patrocinio" && fs.promoExtraVip ? "dorado" : plan.key,
-        colorHex: fs.mode === "patrocinio" && fs.promoExtraVip ? COLOR_PLANS.dorado.hex : plan.hex,
-        altoImpacto: fs.mode === "patrocinio" ? fs.promoExtraVip : plan.altoImpacto,
-        corona: quote.puedeCorona,
-        coronita: quote.puedeCorona,
-        ambitoInstitucional,
-        institucionNombre,
-        detalleAcademico,
-        promoNombre,
-        promoUrl: promoUrl || null,
-        promoImagenDataUrl: fs.mode === "patrocinio" ? appState.promoImgDataUrl : null,
-        promoImagenBytes: fs.mode === "patrocinio" ? appState.promoImgBytes : 0,
-        duracionDias,
-        expiraEnISO,
-        promoPinGrande: fs.mode === "patrocinio" ? fs.promoPinGrande : false,
-        promoDestacado: fs.mode === "patrocinio" ? fs.promoDestacado : false,
-        promoExtraVip: fs.mode === "patrocinio" ? fs.promoExtraVip : false,
-        configPrecio: {
-          base: quote.base,
-          extras: quote.extras,
-          total: quote.total
-        },
-        precioTotal: quote.total,
-        precio: quote.total,
-        comprobanteDataUrl: appState.receiptDataUrl,
-        comprobanteBytes: appState.receiptBytes,
-        llavePago: NU_KEY,
-        fueguitos: 0,
-        vistas: 0,
-        createdAtIso: nowISO,
-        createdAtISO: nowISO
-      };
-
-      appState.isSubmitting = true;
-      if ($("btnSubmitForm")) $("btnSubmitForm").disabled = true;
-      if ($("submitBtnLabel")) $("submitBtnLabel").textContent = "Guardando...";
-
-      try {
-        if (appState.db) {
-          await addDoc(collection(appState.db, COLLECTION_NAME), payload);
-        }
-        // Guardar también en respaldo local
-        try {
-          const cached = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
-          cached.unshift({ id: codigo, ...payload });
-          localStorage.setItem(BACKUP_KEY, JSON.stringify(cached.slice(0, 120)));
-        } catch (_) {}
-
-        // Limpiar formulario para próximo envío
-        $("publishForm")?.reset();
-        appState.promoImgDataUrl = "";
-        appState.promoImgBytes = 0;
-        appState.receiptDataUrl = "";
-        appState.receiptBytes = 0;
-        $("promoImgPreview")?.classList.add("hidden");
-        $("receiptPreview")?.classList.add("hidden");
-        if ($("receiptStatusLabel")) $("receiptStatusLabel").textContent = "Falta adjuntar";
-        if ($("wordCounter")) $("wordCounter").textContent = "0 / 45 palabras";
-
-        startVerificationCountdown(codigo);
-      } catch (err) {
-        console.error("Error guardando en Firestore:", err);
-        setFormAlert("No se pudo enviar a Firestore. Revisa tu conexión e intenta de nuevo.");
-      } finally {
-        appState.isSubmitting = false;
-        if ($("btnSubmitForm")) $("btnSubmitForm").disabled = false;
-        if ($("submitBtnLabel")) $("submitBtnLabel").textContent = "Enviar a comprobación manual";
-      }
-    }
-
-    /* =========================================================================
-       10. CONSULTA DE CÓDIGO PYK
-       ========================================================================= */
-    async function handleLookupSubmit(ev) {
-      ev.preventDefault();
-      const rawCode = ($("lookupInput")?.value || "").trim().toUpperCase();
-      const resultEl = $("lookupResult");
-      if (!rawCode || !resultEl) return;
-
-      resultEl.classList.remove("hidden");
-      resultEl.innerHTML = `<div class="notice-pill">Buscando ${escapeHtml(rawCode)}...</div>`;
-
-      let found = null;
-      try {
-        if (appState.db) {
-          const q = query(collection(appState.db, COLLECTION_NAME), where("codigo", "==", rawCode));
-          const snap = await getDocs(q);
-          snap.forEach((d) => { if (!found) found = { id: d.id, ...d.data() }; });
-        }
-      } catch (err) {
-        console.error("Error consultando PYK:", err);
-      }
-
-      if (!found) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
-          found = cached.find((x) => String(x.codigo || "").toUpperCase() === rawCode) || null;
-        } catch (_) {}
-      }
-
-      if (!found) {
-        resultEl.innerHTML = `<div class="notice-pill plum">No encontramos el código <strong>${escapeHtml(rawCode)}</strong>. Verifica que esté bien escrito.</div>`;
-        return;
-      }
-
-      const st = normalizeStatus(found.estado);
-      const pillClass = st === "Aprobada" ? "mint" : (st === "Rechazada" ? "plum" : "");
-      resultEl.innerHTML = `
-        <div class="notice-pill ${pillClass}" style="display:flex; flex-direction:column; gap:6px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${escapeHtml(found.codigo)}</strong>
-            <span class="badge">${escapeHtml(st)}</span>
-          </div>
-          <span style="color:var(--text); font-weight:500;">${escapeHtml(found.promoNombre || found.texto || found.mensaje || "Publicación registrada")}</span>
-          ${found.motivoModeracion ? `<span><strong>Nota de moderación:</strong> ${escapeHtml(found.motivoModeracion)}</span>` : ""}
-        </div>
-      `;
-    }
-
-    /* =========================================================================
-       11. TEMA Y ENLACE DE EVENTOS
-       ========================================================================= */
-    function applyTheme(theme) {
-      const next = theme === "light" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      $("iconSun")?.classList.toggle("hidden", next === "light");
-      $("iconMoon")?.classList.toggle("hidden", next === "dark");
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-    }
-
-    function bindEvents() {
-      safeOn("btnTheme", "click", () => {
-        const curr = document.documentElement.getAttribute("data-theme");
-        applyTheme(curr === "dark" ? "light" : "dark");
-      });
-
-      safeOn("btnOpenPublish", "click", openPublishModal);
-      safeOn("btnClosePublish", "click", closePublishModal);
-      safeOn("btnFinishModal", "click", closePublishModal);
-      safeOn("btnAdelantar", "click", showDoneScreen);
-
-      safeOn("btnPublishHere", "click", () => {
-        $("pickBar")?.classList.remove("visible");
-        openPublishModal();
-      });
-
-      safeOn("btnClearPick", "click", () => {
-        $("pickBar")?.classList.remove("visible");
-      });
-
-      safeOn("btnPickOnMap", "click", () => {
-        appState.pickingFromModal = true;
-        closePublishModal();
-        $("pickingBanner")?.classList.add("visible");
-      });
-
-      safeOn("btnLocateMe", "click", () => {
-        if (!navigator.geolocation) {
-          showToast("Tu navegador no soporta geolocalización.");
-          return;
-        }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const { latitude, longitude } = pos.coords;
-            appState.map?.setView([latitude, longitude], 16, { animate: true });
-            setSelectedPoint(latitude, longitude, true);
-          },
-          () => showToast("No se pudo obtener tu ubicación.")
-        );
-      });
-
-      // Explorador
-      safeOn("btnOpenExplore", "click", () => {
-        $("drawerBackdrop")?.classList.add("open");
-        $("exploreDrawer")?.classList.add("open");
-        renderExploreList();
-      });
-      const closeExplore = () => {
-        $("drawerBackdrop")?.classList.remove("open");
-        $("exploreDrawer")?.classList.remove("open");
-      };
-      safeOn("btnCloseExplore", "click", closeExplore);
-      safeOn("drawerBackdrop", "click", closeExplore);
-
-      safeOn("exploreSearch", "input", (ev) => {
-        appState.exploreSearch = ev.target.value;
-        renderExploreList();
-      });
-
-      safeOn("exploreFilters", "click", (ev) => {
-        const btn = ev.target.closest("[data-filter]");
-        if (!btn) return;
-        appState.exploreFilter = btn.getAttribute("data-filter");
-        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderExploreList();
-      });
-
-      safeOn("exploreList", "click", (ev) => {
-        const card = ev.target.closest("[data-fly-id]");
-        if (!card) return;
-        const id = card.getAttribute("data-fly-id");
-        const marker = appState.markersById.get(id);
-        if (marker && appState.map) {
-          closeExplore();
-          appState.map.flyTo(marker.getLatLng(), 16, { duration: 0.6 });
-          setTimeout(() => marker.openPopup(), 650);
-        }
-      });
-
-      // Consulta PYK
-      safeOn("btnOpenLookup", "click", () => {
-        $("lookupModal")?.classList.add("open");
-        $("lookupModal")?.setAttribute("aria-hidden", "false");
-        $("lookupInput")?.focus();
-      });
-      safeOn("btnCloseLookup", "click", () => {
-        $("lookupModal")?.classList.remove("open");
-        $("lookupModal")?.setAttribute("aria-hidden", "true");
-      });
-      safeOn("lookupForm", "submit", handleLookupSubmit);
-
-      // Pestañas de modo
-      document.querySelectorAll(".mode-tab").forEach((tab) => {
-        safeOn(tab, "click", () => switchMode(tab.getAttribute("data-mode")));
-      });
-
-      // Categorías de nota
-      safeOn("catPills", "click", (ev) => {
-        const pill = ev.target.closest("[data-cat]");
-        if (!pill) return;
-        appState.selectedCat = pill.getAttribute("data-cat");
-        document.querySelectorAll("[data-cat]").forEach((p) => p.classList.toggle("active", p === pill));
-      });
-
-      // Colegios y Universidades
-      safeOn("eduAmbito", "change", (ev) => populateInstitutions(ev.target.value));
-      safeOn("eduInstitucion", "change", toggleOtherInstitution);
-
-      // Atajos Ultra VIP
-      document.querySelectorAll("[data-vip-shortcut]").forEach((btn) => {
-        safeOn(btn, "click", () => {
-          const name = btn.getAttribute("data-vip-shortcut");
-          const z = ULTRA_VIP_ZONES.find((item) => item.name === name);
-          if (!z) return;
-          if ($("inputZona")) $("inputZona").value = z.name;
-          setSelectedPoint(z.lat, z.lng, false);
-          appState.map?.setView([z.lat, z.lng], 16, { animate: true });
+          marker.addTo(appState.markersLayer);
+          appState.markersById.set(item.id, marker);
         });
-      });
+      }
 
-      // Contador de palabras en vivo
-      safeOn("inputTexto", "input", (ev) => {
-        const w = countWords(ev.target.value);
-        const wc = $("wordCounter");
-        if (wc) {
-          wc.textContent = `${w} / 45 palabras`;
-          wc.style.color = w > 45 ? "var(--gold)" : "var(--mint)";
+      function renderExploreList() {
+        const q = appState.exploreSearch.trim().toLowerCase();
+        const filtered = getApprovedItems().filter((item) => {
+          const isPromo = Boolean(item.esPatrocinio);
+          const isEdu = Boolean(item.institucionNombre);
+          if (appState.exploreFilter === "patrocinio" && !isPromo) return false;
+          if (appState.exploreFilter === "educacion" && !isEdu) return false;
+          if (appState.exploreFilter === "nota" && (isPromo || isEdu)) return false;
+          if (!q) return true;
+          return [item.promoNombre, item.texto, item.alias, item.zona, item.categoria, item.institucionNombre].join(" ").toLowerCase().includes(q);
+        });
+
+        filtered.sort((a, b) => (b.esPatrocinio ? 1 : 0) - (a.esPatrocinio ? 1 : 0));
+
+        if (!filtered.length) {
+          $("exploreList").innerHTML = `<div style="text-align:center; padding:30px 12px; color:var(--muted); font-size:0.86rem;">No hay publicaciones en este filtro.</div>`;
+          return;
         }
-      });
 
-      // Recálculo dinámico de precios
-      document.querySelectorAll('input[name="colorPlan"]').forEach((r) => safeOn(r, "change", refreshQuoteUI));
-      ["optPromoPin", "optPromoLink", "optPromoVip"].forEach((id) => safeOn(id, "change", refreshQuoteUI));
+        $("exploreList").innerHTML = filtered.map((item) => {
+          const isPromo = Boolean(item.esPatrocinio);
+          const isEdu = Boolean(item.institucionNombre);
+          const title = isPromo ? item.promoNombre : (isEdu ? item.institucionNombre : item.categoria);
+          return `
+            <article class="explore-item ${isPromo ? "is-promo" : ""}" data-fly-id="${escapeHtml(item.id)}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge ${isPromo ? "badge-gold" : (isEdu ? "badge-mint" : "badge-sky")}">${escapeHtml(title)} ${item.corona ? "👑" : ""}</span>
+                <span style="font-size:0.74rem; color:var(--gold); font-weight:700;">🔥 ${item.fueguitos}</span>
+              </div>
+              <p style="margin:0; font-size:0.84rem; color:var(--text);">${escapeHtml(item.texto.slice(0, 120))}</p>
+              <div style="font-size:0.73rem; color:var(--muted); display:flex; justify-content:space-between;">
+                <span>${escapeHtml(item.zona)}</span>
+                <span>${escapeHtml(item.alias)}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
 
-      // Copiar llave Nu y código final
-      safeOn("btnCopyNu", "click", () => {
-        copyToClipboard(NU_KEY, "Llave @CVT981 copiada");
-        if ($("copyNuLabel")) {
-          $("copyNuLabel").textContent = "Copiado";
-          setTimeout(() => { if ($("copyNuLabel")) $("copyNuLabel").textContent = "Copiar @CVT981"; }, 1800);
-        }
-      });
+      /* =========================================================================
+         8. MODALES, FORMULARIO Y CONSULTA PYK
+         ========================================================================= */
+      function populateInstitutions(ambito) {
+        const list = POPAYAN_INSTITUTIONS[ambito] || POPAYAN_INSTITUTIONS.colegio;
+        $("eduInstitucion").innerHTML = list.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        $("eduOtroWrap").classList.add("hidden");
+      }
 
-      safeOn("btnCopyFinalCode", "click", () => {
-        copyToClipboard(appState.lastGeneratedCode, `Código ${appState.lastGeneratedCode} copiado`);
-      });
+      function switchMode(mode) {
+        appState.mode = mode;
+        document.querySelectorAll(".mode-tab").forEach((t) => t.classList.toggle("active", t.getAttribute("data-mode") === mode));
+        $("secNota").classList.toggle("hidden", mode !== "nota");
+        $("secEducacion").classList.toggle("hidden", mode !== "educacion");
+        $("secPatrocinio").classList.toggle("hidden", mode !== "patrocinio");
+        $("secColores").classList.toggle("hidden", mode === "patrocinio");
+        $("aliasFieldWrap").classList.toggle("hidden", mode === "patrocinio");
+        $("textoLabel").textContent = mode === "patrocinio" ? "Descripción corta (opcional, máx. 45 palabras)" : "Tu mensaje en el mapa *";
+        refreshQuoteUI();
+      }
 
-      // Imagen de Promoción (máx. 380 KB comprimida)
-      safeOn("promoImgInput", "change", async (ev) => {
-        const file = ev.target.files?.[0];
-        if (!file) return;
+      function setFormAlert(msg) {
+        const el = $("formAlert");
+        el.textContent = msg || "";
+        el.classList.toggle("hidden", !msg);
+      }
+
+      function openPublishModal() {
+        $("publishForm").classList.remove("hidden");
+        $("waitView").classList.add("hidden");
+        $("doneView").classList.add("hidden");
         setFormAlert("");
-        try {
-          const { dataUrl, bytes } = await compressImageFile(file, 650, 0.65, 380000);
-          appState.promoImgDataUrl = dataUrl;
-          appState.promoImgBytes = bytes;
-          if ($("promoImgThumb")) $("promoImgThumb").src = dataUrl;
-          if ($("promoImgMeta")) $("promoImgMeta").textContent = `${Math.round(bytes / 1024)} KB · JPEG optimizado`;
-          if ($("promoImgSize")) $("promoImgSize").textContent = `${Math.round(bytes / 1024)} KB`;
-          $("promoImgPreview")?.classList.remove("hidden");
-        } catch (err) {
-          setFormAlert(err?.message || "No se pudo procesar la imagen de promoción.");
-          ev.target.value = "";
-        }
-      });
+        $("publishModal").classList.add("open");
+        refreshQuoteUI();
+      }
 
-      safeOn("btnRemovePromoImg", "click", () => {
+      function closePublishModal() {
+        clearInterval(appState.countdownTimer);
+        $("publishModal").classList.remove("open");
+      }
+
+      function showDoneScreen() {
+        clearInterval(appState.countdownTimer);
+        $("waitView").classList.add("hidden");
+        $("doneView").classList.remove("hidden");
+        $("finalCodeDisplay").textContent = appState.lastGeneratedCode;
+      }
+
+      function startCountdown(code) {
+        appState.lastGeneratedCode = code;
+        $("publishForm").classList.add("hidden");
+        $("doneView").classList.add("hidden");
+        $("waitView").classList.remove("hidden");
+        let s = 10;
+        $("countdownNum").textContent = String(s);
+        clearInterval(appState.countdownTimer);
+        appState.countdownTimer = setInterval(() => {
+          s--;
+          $("countdownNum").textContent = String(Math.max(0, s));
+          if (s <= 0) showDoneScreen();
+        }, 1000);
+      }
+
+      function handlePublishSubmit(ev) {
+        ev.preventDefault();
+        setFormAlert("");
+
+        const fs = getFormState();
+        const quote = calcularCotizacion(fs);
+        const texto = $("inputTexto").value.trim();
+        const words = countWords(texto);
+
+        if (fs.mode !== "patrocinio" && words === 0) return setFormAlert("Escribe el mensaje que quieres publicar en el mapa.");
+        if (words > 45) return setFormAlert(`Tu mensaje tiene ${words} palabras. El máximo permitido es 45.`);
+
+        let institucionNombre = null;
+        if (fs.mode === "educacion") {
+          const sel = $("eduInstitucion").value;
+          institucionNombre = sel.startsWith("Otro") ? $("eduOtroInput").value.trim() : sel;
+          if (!institucionNombre) return setFormAlert("Escribe el nombre del colegio o universidad.");
+        }
+
+        let promoNombre = null;
+        let promoUrl = null;
+        if (fs.mode === "patrocinio") {
+          promoNombre = $("promoNombre").value.trim();
+          promoUrl = $("promoUrl").value.trim();
+          if (!promoNombre) return setFormAlert("Ingresa el nombre de la promoción.");
+          if (promoUrl && !isValidHttpsUrl(promoUrl)) return setFormAlert("El link debe empezar por https://");
+          if (!appState.promoImgDataUrl) return setFormAlert("Debes subir la imagen de la promoción.");
+        }
+
+        if (!appState.receiptDataUrl) return setFormAlert("Debes adjuntar el comprobante de pago a @CVT981.");
+        if (!$("checkTerms").checked) return setFormAlert("Debes aceptar los Términos y Condiciones.");
+
+        const codigo = generatePykCode();
+        appState.allSubmissions.unshift({
+          id: codigo,
+          codigo,
+          estado: "Pendiente",
+          tipo: fs.mode === "patrocinio" ? "Patrocinio" : (fs.mode === "educacion" ? "Colegios y Universidades" : "Nota"),
+          esPatrocinio: fs.mode === "patrocinio",
+          promoNombre,
+          institucionNombre,
+          texto: texto || promoNombre,
+          zona: $("inputZona").value.trim() || quote.zonaVip || "Popayán",
+          precioTotal: quote.total,
+          createdAtIso: new Date().toISOString()
+        });
+
+        $("publishForm").reset();
         appState.promoImgDataUrl = "";
-        appState.promoImgBytes = 0;
-        if ($("promoImgInput")) $("promoImgInput").value = "";
-        if ($("promoImgSize")) $("promoImgSize").textContent = "Requerida";
-        $("promoImgPreview")?.classList.add("hidden");
-      });
+        appState.receiptDataUrl = "";
+        $("promoImgPreview").classList.add("hidden");
+        $("receiptPreview").classList.add("hidden");
+        $("receiptStatusLabel").textContent = "Falta adjuntar";
+        $("receiptStatusLabel").style.color = "var(--gold)";
+        $("wordCounter").textContent = "0 / 45 palabras";
 
-      // Comprobante de pago (máx. 420 KB en Patrocinio / 680 KB en notas)
-      safeOn("receiptInput", "change", async (ev) => {
-        const file = ev.target.files?.[0];
-        if (!file) return;
-        setFormAlert("");
-        const maxOut = appState.mode === "patrocinio" ? 420000 : 680000;
-        try {
-          const { dataUrl, bytes } = await compressImageFile(file, 650, 0.65, maxOut);
-          appState.receiptDataUrl = dataUrl;
-          appState.receiptBytes = bytes;
-          if ($("receiptThumb")) $("receiptThumb").src = dataUrl;
-          if ($("receiptMeta")) $("receiptMeta").textContent = `${Math.round(bytes / 1024)} KB · JPEG optimizado`;
-          if ($("receiptStatusLabel")) {
+        startCountdown(codigo);
+      }
+
+      function handleLookupSubmit(ev) {
+        ev.preventDefault();
+        const code = $("lookupInput").value.trim().toUpperCase();
+        const resEl = $("lookupResult");
+        resEl.classList.remove("hidden");
+
+        const found = appState.allSubmissions.find((x) => x.codigo.toUpperCase() === code);
+        if (!found) {
+          resEl.innerHTML = `<div class="notice-pill plum">No encontramos el código <strong>${escapeHtml(code)}</strong>. Prueba con <strong>PYK-2041</strong> o el código que generaste.</div>`;
+          return;
+        }
+        const cls = found.estado === "Aprobada" ? "mint" : "";
+        resEl.innerHTML = `
+          <div class="notice-pill ${cls}" style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${escapeHtml(found.codigo)}</strong>
+              <span class="badge">${escapeHtml(found.estado)}</span>
+            </div>
+            <span style="color:var(--text); font-weight:500;">${escapeHtml(found.promoNombre || found.texto)}</span>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         9. EVENTOS Y ARRANQUE
+         ========================================================================= */
+      function bindEvents() {
+        $("btnTheme").addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          $("iconSun").classList.toggle("hidden", next === "light");
+          $("iconMoon").classList.toggle("hidden", next === "dark");
+        });
+
+        $("btnOpenPublish").addEventListener("click", openPublishModal);
+        $("btnClosePublish").addEventListener("click", closePublishModal);
+        $("btnFinishModal").addEventListener("click", closePublishModal);
+        $("btnAdelantar").addEventListener("click", showDoneScreen);
+
+        $("btnPublishHere").addEventListener("click", () => { $("pickBar").classList.remove("visible"); openPublishModal(); });
+        $("btnClearPick").addEventListener("click", () => $("pickBar").classList.remove("visible"));
+        $("btnPickOnMap").addEventListener("click", () => {
+          appState.pickingFromModal = true;
+          closePublishModal();
+          $("pickingBanner").classList.add("visible");
+        });
+
+        $("btnLocateMe").addEventListener("click", () => {
+          if (!navigator.geolocation) return showToast("Geolocalización no disponible.");
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              appState.map.setView([pos.coords.latitude, pos.coords.longitude], 16, { animate: true });
+              setSelectedPoint(pos.coords.latitude, pos.coords.longitude, true);
+            },
+            () => showToast("No se pudo obtener tu ubicación.")
+          );
+        });
+
+        // Explorar
+        const closeExplore = () => { $("drawerBackdrop").classList.remove("open"); $("exploreDrawer").classList.remove("open"); };
+        $("btnOpenExplore").addEventListener("click", () => { $("drawerBackdrop").classList.add("open"); $("exploreDrawer").classList.add("open"); renderExploreList(); });
+        $("btnCloseExplore").addEventListener("click", closeExplore);
+        $("drawerBackdrop").addEventListener("click", closeExplore);
+        $("exploreSearch").addEventListener("input", (ev) => { appState.exploreSearch = ev.target.value; renderExploreList(); });
+        $("exploreFilters").addEventListener("click", (ev) => {
+          const btn = ev.target.closest("[data-filter]");
+          if (!btn) return;
+          appState.exploreFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderExploreList();
+        });
+        $("exploreList").addEventListener("click", (ev) => {
+          const card = ev.target.closest("[data-fly-id]");
+          if (!card) return;
+          const marker = appState.markersById.get(card.getAttribute("data-fly-id"));
+          if (marker) {
+            closeExplore();
+            appState.map.flyTo(marker.getLatLng(), 16, { duration: 0.6 });
+            setTimeout(() => marker.openPopup(), 650);
+          }
+        });
+
+        // Estado PYK y Términos
+        $("btnOpenLookup").addEventListener("click", () => { $("lookupModal").classList.add("open"); $("lookupInput").focus(); });
+        $("btnCloseLookup").addEventListener("click", () => $("lookupModal").classList.remove("open"));
+        $("lookupForm").addEventListener("submit", handleLookupSubmit);
+
+        const openTerms = () => $("termsModal").classList.add("open");
+        $("btnOpenTerms").addEventListener("click", openTerms);
+        $("btnInlineTerms").addEventListener("click", openTerms);
+        $("btnCloseTerms").addEventListener("click", () => $("termsModal").classList.remove("open"));
+
+        // Formulario publicar
+        document.querySelectorAll(".mode-tab").forEach((t) => t.addEventListener("click", () => switchMode(t.getAttribute("data-mode"))));
+        $("catPills").addEventListener("click", (ev) => {
+          const pill = ev.target.closest("[data-cat]");
+          if (!pill) return;
+          appState.selectedCat = pill.getAttribute("data-cat");
+          document.querySelectorAll("[data-cat]").forEach((p) => p.classList.toggle("active", p === pill));
+        });
+
+        $("eduAmbito").addEventListener("change", (ev) => populateInstitutions(ev.target.value));
+        $("eduInstitucion").addEventListener("change", (ev) => $("eduOtroWrap").classList.toggle("hidden", !ev.target.value.startsWith("Otro")));
+
+        document.querySelectorAll("[data-vip-shortcut]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const z = ULTRA_VIP_ZONES.find((item) => item.name === btn.getAttribute("data-vip-shortcut"));
+            if (!z) return;
+            $("inputZona").value = z.name;
+            setSelectedPoint(z.lat, z.lng, false);
+            appState.map.setView([z.lat, z.lng], 16, { animate: true });
+          });
+        });
+
+        $("inputTexto").addEventListener("input", (ev) => {
+          const w = countWords(ev.target.value);
+          $("wordCounter").textContent = `${w} / 45 palabras`;
+          $("wordCounter").style.color = w > 45 ? "var(--gold)" : "var(--mint)";
+        });
+
+        document.querySelectorAll('input[name="colorPlan"]').forEach((r) => r.addEventListener("change", refreshQuoteUI));
+        ["optPromoPin", "optPromoLink", "optPromoVip"].forEach((id) => $(id).addEventListener("change", refreshQuoteUI));
+
+        $("btnCopyNu").addEventListener("click", () => {
+          copyToClipboard(NU_KEY, "Llave @CVT981 copiada");
+          $("copyNuLabel").textContent = "Copiado";
+          setTimeout(() => { $("copyNuLabel").textContent = "Copiar @CVT981"; }, 1800);
+        });
+        $("btnCopyFinalCode").addEventListener("click", () => copyToClipboard(appState.lastGeneratedCode, `Código ${appState.lastGeneratedCode} copiado`));
+
+        $("promoImgInput").addEventListener("change", async (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          try {
+            const { dataUrl, bytes } = await compressImageFile(file);
+            appState.promoImgDataUrl = dataUrl;
+            appState.promoImgBytes = bytes;
+            $("promoImgThumb").src = dataUrl;
+            $("promoImgMeta").textContent = `${Math.round(bytes / 1024)} KB · JPEG optimizado`;
+            $("promoImgSize").textContent = `${Math.round(bytes / 1024)} KB`;
+            $("promoImgPreview").classList.remove("hidden");
+          } catch (err) {
+            setFormAlert(err.message);
+          }
+        });
+        $("btnRemovePromoImg").addEventListener("click", () => {
+          appState.promoImgDataUrl = "";
+          $("promoImgInput").value = "";
+          $("promoImgSize").textContent = "Requerida";
+          $("promoImgPreview").classList.add("hidden");
+        });
+
+        $("receiptInput").addEventListener("change", async (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          try {
+            const { dataUrl, bytes } = await compressImageFile(file);
+            appState.receiptDataUrl = dataUrl;
+            appState.receiptBytes = bytes;
+            $("receiptThumb").src = dataUrl;
+            $("receiptMeta").textContent = `${Math.round(bytes / 1024)} KB · JPEG optimizado`;
             $("receiptStatusLabel").textContent = "Adjunto ✓";
             $("receiptStatusLabel").style.color = "var(--mint)";
+            $("receiptPreview").classList.remove("hidden");
+          } catch (err) {
+            setFormAlert(err.message);
           }
-          $("receiptPreview")?.classList.remove("hidden");
-        } catch (err) {
-          setFormAlert(err?.message || "No se pudo procesar el comprobante.");
-          ev.target.value = "";
-        }
-      });
-
-      safeOn("btnRemoveReceipt", "click", () => {
-        appState.receiptDataUrl = "";
-        appState.receiptBytes = 0;
-        if ($("receiptInput")) $("receiptInput").value = "";
-        if ($("receiptStatusLabel")) {
+        });
+        $("btnRemoveReceipt").addEventListener("click", () => {
+          appState.receiptDataUrl = "";
+          $("receiptInput").value = "";
           $("receiptStatusLabel").textContent = "Falta adjuntar";
           $("receiptStatusLabel").style.color = "var(--gold)";
-        }
-        $("receiptPreview")?.classList.add("hidden");
-      });
+          $("receiptPreview").classList.add("hidden");
+        });
 
-      // Envío del formulario
-      safeOn("publishForm", "submit", handlePublishSubmit);
+        $("publishForm").addEventListener("submit", handlePublishSubmit);
 
-      // Cerrar modales con Escape
-      document.addEventListener("keydown", (ev) => {
-        if (ev.key === "Escape") {
-          closePublishModal();
-          $("lookupModal")?.classList.remove("open");
-          closeExplore();
-        }
-      });
-    }
-
-    /* =========================================================================
-       12. ARRANQUE
-       ========================================================================= */
-    function bootstrap() {
-      try {
-        const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
-        applyTheme(savedTheme);
-      } catch (_) {
-        applyTheme("dark");
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape") {
+            closePublishModal();
+            $("lookupModal").classList.remove("open");
+            $("termsModal").classList.remove("open");
+            closeExplore();
+          }
+        });
       }
 
-      populateInstitutions("colegio");
-      bindEvents();
-      initMap();
-      initFirebase();
-      refreshQuoteUI();
-    }
-
-    bootstrap();
+      window.onload = function () {
+        populateInstitutions("colegio");
+        initMap();
+        bindEvents();
+        renderApprovedOnMap();
+        renderExploreList();
+        refreshQuoteUI();
+      };
+    })();
   </script>
 </body>
 </html>
